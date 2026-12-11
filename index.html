@@ -219,7 +219,7 @@
           </div>
           <div>
             <h3>تحدي الحارة</h3>
-            <p>تحديات سريعة ومواقف مضحكة، خلّوا الحماس يرتفع وشوفوا مين يقدر ينفذها.</p>
+            <p>تحديات سريعة بمؤقت زمني، مواقف ارتجالية مضحكة، ونقاط للي ينفذها بشجاعة.</p>
           </div>
           <button class="game-link" type="button" data-game="challenge">
             ادخل التحدي <span aria-hidden="true">↖</span>
@@ -233,95 +233,192 @@
     <section class="custom-section container" id="custom" aria-labelledby="custom-title">
       <div class="section-heading">
         <div>
-          <div class="section-kicker">خليها من عندك</div>
-          <h2 id="custom-title">أضف لمستك <span>الخاصة</span></h2>
+          <div class="section-kicker">بصمتك الخاصة</div>
+          <h2 id="custom-title">أضف أسئلة <span>وتحديات شلتك</span></h2>
         </div>
-        <p>عندك سؤال أو تحدي من تأليفك؟ ضيفه وخليه يدخل ضمن الاختيارات.</p>
+        <p>تُحفظ تلقائياً في جهازك وتدخل ضمن السحب العشوائي فوراً.</p>
       </div>
 
-      <div class="custom-panel">
-        <form id="custom-question-form" class="custom-form">
-          <label for="custom-question-input">اكتب سؤالك أو تحديك</label>
-          <textarea id="custom-question-input" rows="3" maxlength="240" placeholder="اكتب هنا..." required></textarea>
-          <div class="custom-form-bottom">
-            <label class="sr-only" for="custom-question-type">نوع الإضافة</label>
-            <select id="custom-question-type">
-              <option value="confession">كرسي الاعتراف</option>
-              <option value="challenge">تحدي الحارة</option>
+      <div class="custom-grid">
+        <form class="custom-form" id="custom-question-form">
+          <div class="form-row">
+            <label for="custom-category">النوع</label>
+            <select id="custom-category">
+              <option value="confession">؟ كرسي الاعتراف</option>
+              <option value="challenge">⚡ تحدي الحارة</option>
             </select>
-            <button class="btn btn-primary" type="submit">أضف للقائمة +</button>
           </div>
+          <div class="form-row">
+            <label for="custom-text">السؤال أو التحدي</label>
+            <textarea id="custom-text" rows="3" maxlength="180" placeholder="مثال: قلّد صوت معلّق رياضي وهو يصف واحد من الشلة يشرب شاي..." required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">حفظ وإضافة للعبة +</button>
         </form>
-        <div class="custom-list-wrap">
-          <h3>إضافاتك</h3>
-          <div id="custom-questions-list" class="custom-questions-list">
-            <p class="empty-state">الأسئلة التي تضيفها ستظهر هنا.</p>
+
+        <div class="custom-list-box">
+          <div class="custom-list-head">
+            <strong>إضافاتك المحفوظة (<span id="custom-total-count">0</span>)</strong>
+            <button class="text-danger-btn" id="clear-custom-btn" type="button" hidden>مسح الكل</button>
           </div>
+          <ul class="custom-items-list" id="custom-items-list">
+            <li class="empty-custom">ما أضفت أسئلة خاصة بعد. اكتب أول سؤال من هنا!</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- How to Play -->
+    <!-- How It Works Section -->
     <section class="how-section container" id="how" aria-labelledby="how-title">
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">القوانين سهلة</div>
-          <h2 id="how-title">كيف تلعب <span>الحارة؟</span></h2>
+      <div class="section-kicker">سهلة يا نجم</div>
+      <h2 id="how-title">ثلاث خطوات <span>وتبدأ السالفة</span></h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-index">01</span>
+          <div class="step-icon">☝</div>
+          <h3>اجمع الشلة واختر النمط</h3>
+          <p>سجّل أسماء أصحابك، والعبوا فردياً أو فريق ضد فريق.</p>
         </div>
-        <p>ثلاث خطوات وتبدأ المنافسة.</p>
+        <div class="step">
+          <span class="step-index">02</span>
+          <div class="step-icon">⏱</div>
+          <h3>نفّذ قبل انتهاء الوقت</h3>
+          <p>شغّل المؤقت للتحديات السريعة أو اسحب عقوبة إذا انسحبت.</p>
+        </div>
+        <div class="step">
+          <span class="step-index">03</span>
+          <div class="step-icon">🏆</div>
+          <h3>احسب النقاط وشارك الملخص</h3>
+          <p>أعطِ الفائز نقطة وفي نهاية الجلسة شارك ملخص الليلة.</p>
+        </div>
       </div>
-      <div class="steps-grid">
-        <article class="step-card"><span>01</span><h3>اجمع الشلة</h3><p>أضف أسماء اللاعبين واختر اللعب الفردي أو بنظام الفرق.</p></article>
-        <article class="step-card"><span>02</span><h3>اختَر اللعبة</h3><p>ادخل كرسي الاعتراف أو تحدي الحارة واسحب سؤالاً عشوائياً.</p></article>
-        <article class="step-card"><span>03</span><h3>اجمع النقاط</h3><p>أنجز الدور أو اسحب عقوبة، وتابع النتيجة حتى نهاية الجلسة.</p></article>
-      </div>
+    </section>
+
+    <!-- Bottom Banner -->
+    <section class="bottom-banner container" id="about">
+      <div class="banner-glow" aria-hidden="true"></div>
+      <span class="banner-star">✳</span>
+      <h2>ما يحتاج رسميّات…<br><span>كلّنا عيال حارة!</span></h2>
+      <p>الموقع معمول للوناسة وبس. خلك لطيف، واحترم خصوصية غيرك.</p>
+      <a href="#games" class="btn btn-white">يلا نبدأ <span>←</span></a>
     </section>
   </main>
 
-  <footer class="site-footer container">
-    <a class="brand" href="#top"><span class="brand-mark">حـ</span><span>الحــارة<span class="brand-dot">.</span></span></a>
-    <p>لمة الأصحاب تبدأ من هنا.</p>
-    <span>© <span id="year"></span> الحارة</span>
+  <footer class="footer container">
+    <a class="brand footer-brand" href="#top">
+      <span class="brand-mark">حـ</span>
+      <span>الحــارة<span class="brand-dot">.</span></span>
+    </a>
+    <p>مصنوع للضحك، مو للزعل. © <span id="year">2026</span></p>
+    <a href="#top">ارجع فوق ↑</a>
   </footer>
 
-  <!-- Game Dialog -->
-  <dialog class="play-dialog" id="play-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-shell">
+  <!-- Interactive Play Dialog -->
+  <dialog id="play-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
       <button class="close-dialog" type="button" aria-label="إغلاق">×</button>
-      <div class="dialog-head">
-        <span class="dialog-icon" id="dialog-icon">؟</span>
-        <div><span class="dialog-eyebrow" id="dialog-eyebrow">كرسي الاعتراف</span><p id="dialog-subtitle">جاوب بصراحة… أو اسحب عقوبة!</p></div>
+
+      <div class="dialog-meta-bar">
+        <span class="dialog-eyebrow" id="dialog-eyebrow">كرسي الاعتراف</span>
+        <span class="dialog-player-pill" id="dialog-player-pill">الدور: الشلة</span>
       </div>
-      <div class="dialog-turn" id="dialog-turn"><span>الدور على</span><strong id="dialog-player-name">الشلة كلها</strong><small id="dialog-team-name"></small></div>
-      <div class="question-card"><span class="question-label">سؤال الجولة</span><h2 id="dialog-title">السؤال يظهر هنا</h2></div>
+
+      <div class="dialog-icon" id="dialog-icon">؟</div>
+      <h2 id="dialog-title">السؤال هنا</h2>
+      <p id="dialog-subtitle">جاوب بصراحة!</p>
+
+      <!-- Challenge Timer Box -->
       <div class="timer-box" id="timer-box" hidden>
-        <div class="timer-presets"><button type="button" class="preset-btn active" data-seconds="30">30 ثانية</button><button type="button" class="preset-btn" data-seconds="60">60 ثانية</button><button type="button" class="preset-btn" data-seconds="90">90 ثانية</button></div>
-        <strong id="timer-display">00:30</strong>
-        <div class="timer-actions"><button class="btn btn-primary" id="timer-toggle" type="button">ابدأ المؤقت ▶</button><button class="btn btn-subtle" id="timer-reset" type="button">إعادة</button></div>
+        <div class="timer-top">
+          <span class="timer-display" id="timer-display">00:20</span>
+          <div class="timer-presets">
+            <button type="button" class="preset-btn active" data-seconds="20">20ث</button>
+            <button type="button" class="preset-btn" data-seconds="45">45ث</button>
+            <button type="button" class="preset-btn" data-seconds="60">60ث</button>
+          </div>
+        </div>
+        <div class="timer-track" aria-hidden="true">
+          <div class="timer-fill" id="timer-fill"></div>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="btn btn-small btn-primary" id="timer-toggle-btn">ابدأ المؤقت ▶</button>
+          <button type="button" class="btn btn-small btn-ghost" id="timer-reset-btn">إعادة</button>
+        </div>
       </div>
-      <div class="penalty-box" id="penalty-box" hidden><span>العقوبة عليك!</span><p id="penalty-text"></p></div>
+
+      <!-- Penalty Card -->
+      <div class="penalty-box" id="penalty-box" hidden>
+        <strong>🎲 عقوبة الانسحاب:</strong>
+        <p id="penalty-text"></p>
+      </div>
+
+      <!-- Turn Outcome Actions -->
+      <div class="outcome-actions">
+        <button class="btn btn-success" id="complete-turn-btn" type="button">
+          <span>✔</span> تم بنجاح (+1 نقطة)
+        </button>
+        <button class="btn btn-warning" id="penalty-turn-btn" type="button">
+          <span>🏳</span> تمرير / عقوبة
+        </button>
+      </div>
+
+      <!-- Secondary Actions -->
       <div class="dialog-actions">
-        <button class="btn btn-primary" id="complete-turn-btn" type="button">أنجزت الدور +1</button>
-        <button class="btn btn-ghost" id="penalty-turn-btn" type="button">اسحب عقوبة</button>
+        <button class="btn btn-ghost" id="next-question" type="button">سؤال غيره <span>↻</span></button>
+        <button class="btn btn-ghost" id="switch-turn-dialog" type="button">اللاعب التالي <span>🎲</span></button>
+        <button class="btn btn-ghost" id="copy-question" type="button">مشاركة / نسخ <span>📋</span></button>
       </div>
-      <div class="dialog-secondary-actions"><button type="button" id="next-question">سؤال جديد ↻</button><button type="button" id="switch-turn-dialog">بدّل اللاعب</button><button type="button" id="copy-question">نسخ السؤال</button></div>
-      <p class="copy-status" id="copy-status" aria-live="polite"></p>
+
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
     </div>
   </dialog>
 
-  <!-- Session Summary Dialog -->
-  <dialog class="summary-dialog" id="summary-dialog" aria-labelledby="summary-title">
-    <div class="summary-shell">
-      <button class="close-summary" id="close-summary-btn" type="button" aria-label="إغلاق">×</button>
-      <div class="summary-trophy">🏆</div><span class="dialog-eyebrow">حصاد الليلة</span><h2 id="summary-title">ملخص الحارة</h2>
-      <div class="summary-winner"><span id="summary-winner-label">متصدر الليلة</span><strong id="summary-winner-name">كل الشلة فايزة!</strong><small id="summary-winner-score">جلسة وناسة</small></div>
-      <div class="summary-stats"><div><span>صائد النقاط</span><strong id="stat-top-player">لا يوجد بعد</strong></div><div><span>ملك العقوبات</span><strong id="stat-top-penalties">ولا عقوبة!</strong></div><div><span>الأدوار المنجزة</span><strong id="stat-completed-count">0</strong></div><div><span>عدد الجولات</span><strong id="stat-rounds-count">1</strong></div></div>
-      <div class="summary-standings" id="summary-standings" hidden></div>
-      <div class="summary-actions"><button class="btn btn-primary" id="share-summary-btn" type="button">شارك الملخص</button><button class="btn btn-ghost" id="new-session-summary-btn" type="button">جلسة جديدة</button></div>
-      <p id="summary-copy-status" class="copy-status" aria-live="polite"></p>
+  <!-- End of Session Summary Dialog -->
+  <dialog id="summary-dialog" aria-labelledby="summary-title">
+    <div class="dialog-inner summary-dialog-inner">
+      <button class="close-dialog" id="close-summary-btn" type="button" aria-label="إغلاق">×</button>
+
+      <div class="summary-crown" aria-hidden="true">🏆</div>
+      <span class="dialog-eyebrow">حصاد الليلة في الحارة</span>
+      <h2 id="summary-title">بطاقة أبطال الجلسة</h2>
+
+      <div class="summary-winner-card" id="summary-winner-card">
+        <small id="summary-winner-label">المتصدر</small>
+        <strong id="summary-winner-name">—</strong>
+        <span id="summary-winner-score">0 نقطة</span>
+      </div>
+
+      <div class="summary-stats-grid">
+        <div class="stat-tile">
+          <span>🔥 صائد النقاط</span>
+          <strong id="stat-top-player">—</strong>
+        </div>
+        <div class="stat-tile">
+          <span>🎲 ملك العقوبات</span>
+          <strong id="stat-top-penalties">—</strong>
+        </div>
+        <div class="stat-tile">
+          <span>⚡ تحديات واعترافات</span>
+          <strong id="stat-completed-count">0</strong>
+        </div>
+        <div class="stat-tile">
+          <span>🔄 إجمالي الجولات</span>
+          <strong id="stat-rounds-count">1</strong>
+        </div>
+      </div>
+
+      <div class="summary-standings" id="summary-standings"></div>
+
+      <div class="outcome-actions">
+        <button class="btn btn-primary" id="share-summary-btn" type="button">
+          <span>📤</span> نسخ / مشاركة ملخص الليلة
+        </button>
+        <button class="btn btn-ghost" id="new-session-from-summary" type="button">
+          <span>↻</span> بدء جلسة جديدة
+        </button>
+      </div>
+
+      <p class="copy-status" id="summary-copy-status" role="status" aria-live="polite"></p>
     </div>
   </dialog>
-
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"الحارة","inLanguage":"ar","applicationCategory":"GameApplication","description":"لعبة جماعية عربية للاعترافات والتحديات."}</script>
 </body>
 </html>
