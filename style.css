@@ -2697,3 +2697,39 @@ dialog#summary-dialog .dialog-inner {
     max-height: calc(100vh - 24px);
   }
 }
+
+
+/* Final narrow-screen dialog alignment override. */
+@media (max-width: 760px) {
+  dialog#play-dialog,
+  dialog#summary-dialog {
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    inset-inline: auto !important;
+    margin: 0 !important;
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    min-width: 0 !important;
+    max-height: calc(100vh - 24px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    transform: translate(-50%, -50%) !important;
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+  }
+
+  dialog#play-dialog *,
+  dialog#summary-dialog * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  dialog#play-dialog .dialog-inner,
+  dialog#summary-dialog .dialog-inner {
+    width: 100%;
+    padding-inline: 12px;
+    overflow-wrap: anywhere;
+  }
+}
