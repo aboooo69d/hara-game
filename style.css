@@ -2629,3 +2629,71 @@ input, select, textarea {
     transition: none !important;
   }
 }
+
+
+/* Mobile dialog viewport fix: keep game and summary dialogs centered and fully visible. */
+dialog#play-dialog,
+dialog#summary-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(510px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+dialog#play-dialog .dialog-inner,
+dialog#summary-dialog .dialog-inner {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  dialog#play-dialog,
+  dialog#summary-dialog {
+    inset: 0;
+    margin: auto;
+    width: calc(100vw - 24px);
+    max-width: 510px;
+    max-height: calc(100dvh - 24px);
+    border-radius: 18px;
+  }
+
+  dialog#play-dialog .dialog-inner,
+  dialog#summary-dialog .dialog-inner {
+    padding: 24px 14px 16px;
+  }
+
+  dialog#play-dialog .timer-box,
+  dialog#play-dialog .outcome-actions,
+  dialog#play-dialog .dialog-actions {
+    width: 100%;
+    min-width: 0;
+  }
+
+  dialog#play-dialog .timer-controls,
+  dialog#play-dialog .outcome-actions,
+  dialog#play-dialog .dialog-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  dialog#play-dialog .btn,
+  dialog#summary-dialog .btn {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@supports not (height: 100dvh) {
+  dialog#play-dialog,
+  dialog#summary-dialog {
+    max-height: calc(100vh - 24px);
+  }
+}
