@@ -1,0 +1,31 @@
+/* Mobile dialog centering fix: size and center against the real viewport. */
+dialog[open] {
+  position: fixed !important;
+  inset: 50% auto auto 50% !important;
+  margin: 0 !important;
+  width: min(510px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100vh - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  transform: translate(-50%, -50%) !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+dialog[open] > .dialog-inner {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  dialog[open] {
+    border-radius: 18px;
+  }
+
+  dialog[open] > .dialog-inner {
+    padding: 22px 13px 16px;
+  }
+}
