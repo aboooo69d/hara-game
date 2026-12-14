@@ -1,0 +1,610 @@
+/* Hara responsive layout
+   Base rules favor narrow screens; desktop layouts are introduced at 48rem. */
+:root {
+  --page-gutter: 12px;
+}
+
+html {
+  width: auto;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 16px;
+}
+
+body {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+main,
+section,
+.container,
+.site-header,
+.squad-panel,
+.wheel-panel,
+.surprise-panel,
+.extras-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.container,
+.site-header {
+  width: min(1160px, calc(100% - var(--page-gutter) * 2));
+  margin-inline: auto;
+}
+
+.ambient {
+  width: min(340px, 100%);
+  height: min(340px, 100%);
+}
+
+.ambient-one { right: 0; }
+.ambient-two { left: 0; }
+
+button,
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+}
+
+button,
+a,
+select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #d8a7ff;
+  outline-offset: 3px;
+}
+
+/* Narrow screen header and navigation */
+.site-header {
+  min-height: 0;
+  padding-block: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.brand {
+  min-width: 0;
+  gap: 7px;
+  font-size: 18px;
+}
+
+.brand-mark {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+}
+
+.header-controls {
+  min-width: 0;
+  margin-inline-start: auto;
+  gap: 4px;
+}
+
+.header-controls > *,
+.header-controls .btn,
+.header-cta,
+.sound-toggle {
+  min-width: 0;
+  min-height: 40px;
+  padding-inline: 7px;
+  font-size: 10px;
+  white-space: normal;
+}
+
+.sound-label {
+  display: none;
+}
+
+.desktop-nav {
+  order: 3;
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  gap: 6px;
+  padding-block: 3px 5px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+
+.desktop-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.desktop-nav a {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff08;
+  font-size: 10px;
+}
+
+/* Hero and preview cards */
+.hero {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 30px 32px;
+}
+
+.hero-copy {
+  min-width: 0;
+  text-align: center;
+}
+
+.eyebrow {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 10px;
+}
+
+.hero h1 {
+  margin: 15px 0 10px;
+  font-size: clamp(34px, 9vw, 52px);
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+
+.hero-description {
+  margin-inline: auto;
+  font-size: 12px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.hero-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.hero-actions .btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 6px;
+  font-size: 11px;
+}
+
+.hero-note {
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 10px;
+}
+
+.hero-art {
+  width: 100%;
+  min-width: 0;
+  height: clamp(280px, 82vw, 360px);
+  overflow: hidden;
+}
+
+.orb-a {
+  width: min(80vw, 330px);
+  height: min(80vw, 330px);
+}
+
+.orb-b {
+  width: min(62vw, 260px);
+  height: min(62vw, 260px);
+}
+
+.main-card {
+  width: min(280px, 76vw);
+  min-width: 0;
+  min-height: 275px;
+  padding: 16px;
+  transform: rotate(-2deg);
+}
+
+.main-card h2 {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.mini-card {
+  right: 0;
+  bottom: 5px;
+  width: min(220px, 67vw);
+  min-width: 0;
+  min-height: 70px;
+  padding: 9px;
+  transform: rotate(2deg);
+}
+
+.mini-card strong { font-size: 11px; }
+.mini-card small { font-size: 9px; }
+
+/* Game sections, team board, forms and supplementary features */
+.squad-section,
+.games-section,
+.custom-section {
+  padding-block: 34px;
+}
+
+.section-heading {
+  display: block;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.section-heading h2,
+.how-section h2 {
+  font-size: clamp(25px, 7vw, 34px);
+  overflow-wrap: anywhere;
+}
+
+.section-heading p {
+  margin: 7px auto 0;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.squad-panel,
+.custom-form,
+.custom-list-box {
+  min-width: 0;
+  padding: 13px;
+  border-radius: 17px;
+}
+
+.mode-header-bar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding-bottom: 13px;
+  margin-bottom: 13px;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+
+.mode-btn {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 5px;
+  font-size: 11px;
+  white-space: normal;
+}
+
+.squad-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.squad-actions .btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px 5px;
+  font-size: 10px;
+  white-space: normal;
+}
+
+.teams-battle-board {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.team-box,
+.player-card,
+.game-card,
+.custom-form,
+.custom-list-box,
+.extras-box,
+.wheel-info,
+.surprise-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.team-box { padding: 12px; }
+.team-score-row strong { font-size: 27px; }
+.vs-badge { margin-inline: auto; }
+
+.add-player-form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+
+.add-player-form input {
+  min-width: 0;
+  padding: 10px;
+  font-size: 12px;
+}
+
+.add-player-form .btn {
+  min-height: 44px;
+  padding-inline: 10px;
+  font-size: 11px;
+}
+
+.active-turn-banner {
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px;
+}
+
+.active-turn-banner strong { font-size: 12px; }
+.active-turn-banner small { width: 100%; margin: 0; }
+
+.players-grid,
+.games-grid,
+.custom-grid,
+.steps,
+.extras-grid {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.player-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 11px;
+}
+
+.player-card .player-bottom { grid-column: 1 / -1; flex-wrap: wrap; }
+.player-card *,.team-box *,.extras-box * { max-width: 100%; }
+
+.game-card {
+  min-height: 220px;
+  padding: 20px;
+  border-radius: 18px;
+}
+
+.game-card h3 { font-size: 21px; }
+.game-card p { font-size: 12px; line-height: 1.9; }
+.game-decoration { font-size: 170px; }
+
+.custom-form .btn { width: 100%; min-height: 44px; }
+.custom-items-list li { align-items: flex-start; overflow-wrap: anywhere; }
+.custom-item-text { min-width: 0; overflow-wrap: anywhere; }
+.how-section { padding-block: 40px; }
+.steps { margin-top: 20px; text-align: start; }
+.step { min-width: 0; padding: 20px; }
+
+.wheel-panel {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 12px;
+}
+
+.wheel-wrap { width: min(78vw, 300px); max-width: 100%; }
+.wheel-label { width: clamp(48px, 16vw, 68px); font-size: clamp(9px, 2.8vw, 11px); }
+.wheel-info { width: 100%; min-width: 0; }
+.wheel-info strong { font-size: clamp(21px, 6vw, 27px); overflow-wrap: anywhere; }
+.wheel-info p { overflow-wrap: anywhere; }
+
+.surprise-panel {
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.surprise-card { width: min(100%, 340px); }
+.difficulty-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.difficulty-btn { width: 100%; max-width: none; min-height: 44px; }
+.extras-section { padding-bottom: 48px; }
+
+.bottom-banner {
+  width: min(1160px, calc(100% - var(--page-gutter) * 2));
+  min-height: 0;
+  margin-block: 25px 35px;
+  padding: 28px 14px;
+  border-radius: 19px;
+}
+
+.bottom-banner h2 { font-size: clamp(24px, 7vw, 32px); }
+.bottom-banner p { font-size: 11px; line-height: 1.9; }
+
+.footer {
+  min-height: 0;
+  padding-block: 22px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer p { margin: 0; }
+
+/* Dialogs stay centered in the visible viewport and scroll as a unit. */
+dialog {
+  position: fixed;
+  inset: 0;
+  width: min(510px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-width: none;
+  max-height: calc(100vh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  margin: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 18px;
+}
+
+.dialog-inner,
+.dialog-inner form { min-width: 0; }
+.dialog-inner { padding: 26px 14px 16px; }
+.dialog-inner h2 { font-size: clamp(18px, 5vw, 22px); line-height: 1.55; overflow-wrap: anywhere; }
+.dialog-inner > p { overflow-wrap: anywhere; }
+.dialog-inner input,
+.dialog-inner select,
+.dialog-inner textarea { width: 100%; }
+.close-dialog { min-width: 44px; min-height: 44px; }
+.timer-box { min-width: 0; padding: 10px; }
+.timer-top { flex-wrap: wrap; justify-content: center; gap: 8px; }
+.timer-presets { flex-wrap: wrap; justify-content: center; }
+.preset-btn { min-width: 44px; min-height: 40px; }
+.timer-controls,
+.outcome-actions,
+.dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.timer-controls .btn,
+.outcome-actions .btn,
+.dialog-actions .btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 5px;
+  font-size: 10px;
+  white-space: normal;
+}
+
+.dialog-actions .btn:last-child { grid-column: 1 / -1; }
+.summary-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.stat-tile { min-width: 0; padding: 8px 5px; }
+.stat-tile strong { overflow-wrap: anywhere; }
+.summary-standings { max-height: min(130px, 25dvh); overflow: auto; }
+.summary-dialog-inner .outcome-actions { grid-template-columns: minmax(0, 1fr); }
+
+/* Wider screens progressively restore the full navigation and card grids. */
+@media (min-width: 480px) {
+  :root { --page-gutter: 16px; }
+  .squad-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .game-card { min-height: 240px; }
+}
+
+@media (min-width: 761px) {
+  :root { --page-gutter: 24px; }
+  .site-header {
+    min-height: 82px;
+    padding-block: 0;
+    flex-wrap: nowrap;
+    gap: 18px;
+  }
+  .brand { flex: 0 0 auto; font-size: 22px; }
+  .brand-mark { width: 42px; height: 42px; font-size: 23px; }
+  .header-controls { flex: 0 0 auto; margin: 0; gap: 8px; }
+  .header-controls > *,
+  .header-controls .btn,
+  .header-cta,
+  .sound-toggle { min-height: 42px; padding-inline: 12px; font-size: 11px; white-space: nowrap; }
+  .sound-label { display: inline; }
+  .desktop-nav { order: 0; width: auto; overflow: visible; gap: clamp(10px, 1.5vw, 22px); padding: 0; font-size: 12px; }
+  .desktop-nav a { padding: 0; border: 0; background: none; font-size: inherit; }
+  .hero { min-height: 560px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding-block: 54px; }
+  .hero-copy { text-align: start; }
+  .eyebrow { justify-content: flex-start; font-size: 12px; }
+  .hero h1 { font-size: clamp(42px, 5vw, 64px); }
+  .hero-description { margin-inline: 0; font-size: 14px; }
+  .hero-actions { display: flex; }
+  .hero-actions .btn { width: auto; padding-inline: 15px; font-size: 12px; }
+  .hero-note { justify-content: flex-start; font-size: 12px; }
+  .hero-art { height: 420px; overflow: visible; }
+  .orb-a { width: min(32vw, 390px); height: min(32vw, 390px); }
+  .orb-b { width: min(24vw, 285px); height: min(24vw, 285px); }
+  .main-card { width: min(315px, 76%); min-height: 325px; padding: 22px; }
+  .main-card h2 { font-size: 20px; }
+  .mini-card { right: 0; bottom: 12px; width: min(248px, 66%); min-height: 84px; padding: 13px; }
+  .squad-section, .games-section, .custom-section { padding-block: 60px; }
+  .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; text-align: start; }
+  .section-heading p { max-width: 410px; margin: 0; font-size: 13px; }
+  .squad-panel { padding: 24px; }
+  .mode-header-bar { flex-direction: row; align-items: center; }
+  .squad-actions { display: flex; flex-wrap: wrap; }
+  .squad-actions .btn { width: auto; padding-inline: 12px; font-size: 11px; }
+  .teams-battle-board { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; }
+  .players-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+  .games-grid, .custom-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .extras-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .game-card { min-height: 285px; padding: 26px; }
+  .custom-form, .custom-list-box { padding: 22px; }
+  .custom-form .btn { width: auto; }
+  .how-section { padding-block: 64px; }
+  .wheel-panel { grid-template-columns: minmax(0, 1fr) minmax(260px, .9fr); gap: 28px; padding: clamp(22px, 4vw, 38px); }
+  .wheel-wrap { width: min(100%, 330px); }
+  .wheel-label { width: 82px; font-size: 13px; }
+  .surprise-panel { flex-direction: row; gap: 26px; padding: 28px; }
+  .difficulty-row { display: flex; }
+  .difficulty-btn { width: auto; }
+  .bottom-banner { margin-block: 40px 55px; padding: 44px 30px; }
+  .bottom-banner p { font-size: 13px; }
+  .footer { min-height: 120px; padding-block: 0; flex-direction: row; gap: 20px; }
+  .footer p { margin-block: 1em; }
+  .dialog-inner { padding: 30px 26px 24px; }
+  .dialog-inner h2 { font-size: 22px; }
+  .timer-box { padding: 14px; }
+  .timer-controls, .outcome-actions, .dialog-actions { display: flex; flex-wrap: wrap; justify-content: center; }
+  .timer-controls .btn, .outcome-actions .btn, .dialog-actions .btn { width: auto; font-size: 11px; padding-inline: 12px; }
+  .dialog-actions .btn:last-child { grid-column: auto; }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .desktop-nav { gap: 9px; font-size: 11px; }
+  .header-controls { gap: 5px; }
+  .header-controls > *, .header-controls .btn, .header-cta, .sound-toggle { padding-inline: 8px; font-size: 10px; }
+  .hero { gap: 18px; }
+  .hero-art { height: 360px; }
+  .squad-panel { padding: 18px; }
+  .players-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+}
+
+@media (max-width: 420px) {
+  :root { --page-gutter: 12px; }
+  .header-controls { gap: 3px; }
+  .header-controls > *, .header-controls .btn, .header-cta, .sound-toggle { padding-inline: 5px; font-size: 9px; }
+  .hero-actions { grid-template-columns: minmax(0, 1fr); }
+  .squad-actions, .add-player-form { grid-template-columns: minmax(0, 1fr); }
+  .squad-actions .btn, .add-player-form .btn { width: 100%; }
+  .timer-controls, .outcome-actions, .dialog-actions { grid-template-columns: minmax(0, 1fr); }
+  .dialog-actions .btn:last-child { grid-column: auto; }
+  .dialog-inner { padding-inline: 12px; }
+  .summary-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 350px) {
+  .brand { font-size: 16px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .header-cta { display: none; }
+  .squad-panel { padding: 10px; }
+  .wheel-wrap { width: min(70vw, 245px); }
+  .wheel-label { width: 48px; font-size: 8px; }
+  .wheel-hub { width: 54px; height: 54px; font-size: 11px; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 900px) {
+  .hero { padding-block: 14px 18px; }
+  .hero-art { height: 250px; }
+  dialog { max-height: calc(100vh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); max-height: calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+}
+
+@media (hover: none) {
+  .btn:hover, .sound-toggle:hover, .main-card:hover, .mini-card:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+

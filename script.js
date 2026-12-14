@@ -1,720 +1,1170 @@
-(() => {
-  'use strict';
+const STORAGE_KEYS = {
+  players: 'hara_players_v2',
+  customQuestions: 'hara_custom_questions_v2',
+  sound: 'hara_sound_enabled_v2',
+  battle: 'hara_battle_state_v2'
+};
 
-  const KEYS = {
-    players: 'hara_players_v2',
-    custom: 'hara_custom_questions_v2',
-    sound: 'hara_sound_enabled_v2',
-    battle: 'hara_battle_state_v2'
-  };
+const defaultQuestions = {
+  confession: [
+    'مين أكثر واحد في الشلة يسوي نفسه بريء؟',
+    'إيش أكثر موقف محرج صار لك قدام أصحابك؟',
+    'لو تبدّل حياتك مع أحد من الشلة ليوم، مين تختار؟',
+    'إيش كذبة بسيطة قلتها وانكشفت بسرعة؟',
+    'مين أكثر واحد يتأخر على اللمة ويجيب أعذار جاهزة؟',
+    'إيش عادة غريبة عندك وما أحد يعرفها؟',
+    'مين أكثر واحد يضحك في الوقت الغلط؟',
+    'إيش أغرب رسالة أرسلتها بالغلط ولمين؟',
+    'لو انقطعت الكهرباء والإنترنت أسبوع، مين أول واحد في الشلة بتدور عليه؟',
+    'إيش أكثر أكلة تسوي نفسك تحبها مجاملةً؟'
+  ],
+  challenge: [
+    'قلّد واحد من الشلة لمدة 20 ثانية بدون ذكر اسمه.',
+    'تكلّم باللغة العربية الفصحى لمدة 45 ثانية كاملة!',
+    'خلّ الشلة تختار لك لقبًا مضحكًا لنهاية الجلسة.',
+    'احكِ موقفًا مضحكًا صار لك بدون ما تبتسم أو تضحك.',
+    'سوّ إعلانًا ارتجاليًا حماسياً لأقرب غرض موجود قدامك.',
+    'امدح كل شخص في اللمة بكلمة واحدة مختلفة.',
+    'مثّل فيلمًا أو مسلسلًا مشهورًا بدون كلام وخليهم يخمّنوا.',
+    'عدّ من 20 إلى 1 بالعكس بأسرع ما عندك بدون غلطة.',
+    'ارسل إيموجي عشوائي لأول محادثة عندك واشرح لهم السبب.',
+    'غنّ مطلع أغنية معروفة بأسلوب نشرة الأخبار!'
+  ]
+};
 
-  const banks = {
-    confession: [
-      'مين أكثر واحد في الشلة يسوي نفسه بريء؟',
-      'إيش أكثر موقف محرج صار لك قدام أصحابك؟',
-      'لو تبدّل حياتك مع أحد من الشلة ليوم، مين تختار؟',
-      'إيش كذبة بسيطة قلتها وانكشفت بسرعة؟',
-      'مين أكثر واحد يتأخر على اللمة ويجيب أعذار جاهزة؟',
-      'إيش عادة غريبة عندك وما أحد يعرفها؟',
-      'مين أكثر واحد يضحك في الوقت الغلط؟',
-      'إيش أغرب رسالة أرسلتها بالغلط ولمين؟',
-      'لو انقطعت الكهرباء والإنترنت أسبوع، مين أول واحد في الشلة بتدور عليه؟',
-      'إيش أكثر أكلة تسوي نفسك تحبها مجاملةً؟'
-    ],
-    challenge: [
-      'قلّد واحد من الشلة لمدة 20 ثانية بدون ذكر اسمه.',
-      'تكلّم باللغة العربية الفصحى لمدة 45 ثانية كاملة!',
-      'خلّ الشلة تختار لك لقبًا مضحكًا لنهاية الجلسة.',
-      'احكِ موقفًا مضحكًا صار لك بدون ما تبتسم أو تضحك.',
-      'سوّ إعلانًا ارتجاليًا حماسياً لأقرب غرض موجود قدامك.',
-      'امدح كل شخص في اللمة بكلمة واحدة مختلفة.',
-      'مثّل فيلمًا أو مسلسلًا مشهورًا بدون كلام وخليهم يخمّنوا.',
-      'عدّ من 20 إلى 1 بالعكس بأسرع ما عندك بدون غلطة.',
-      'ارسل إيموجي عشوائي لأول محادثة عندك واشرح لهم السبب.',
-      'غنّ مطلع أغنية معروفة بأسلوب نشرة الأخبار!'
-    ]
-  };
+const penalties = [
+  'اشرب كوب ماء كامل دفعة واحدة!',
+  'خلّ اللي على يمينك يختار لك صورة رمزية أو حالة لمدة ساعة.',
+  'صفّق بحماس وامدح نفسك لمدة 15 ثانية.',
+  'اجلس بدون ما تلمس جوالك لمدة 10 دقائق كاملة.',
+  'اعترف بأكثر شيء تخاف منه بصراحة.',
+  'سوي 10 تمارين ضغط أو قفز في مكانك!'
+];
 
-  const penalties = [
-    'اشرب كوب ماء كامل دفعة واحدة!',
-    'خلّ اللي على يمينك يختار لك صورة رمزية أو حالة لمدة ساعة.',
-    'صفّق بحماس وامدح نفسك لمدة 15 ثانية.',
-    'اجلس بدون ما تلمس جوالك لمدة 10 دقائق كاملة.',
-    'اعترف بأكثر شيء تخاف منه بصراحة.',
-    'سوي 10 تمارين ضغط أو قفز في مكانك!'
-  ];
+// Application State
+let customQuestions = loadFromStorage(STORAGE_KEYS.customQuestions, {
+  confession: [],
+  challenge: []
+});
 
-  const $ = (selector) => document.querySelector(selector);
-  const read = (key, fallback) => {
-    try {
-      const value = localStorage.getItem(key);
-      return value === null ? fallback : JSON.parse(value);
-    } catch {
-      return fallback;
+let players = loadFromStorage(STORAGE_KEYS.players, [
+  { id: 'p1', name: 'حمود', score: 0, penalties: 0, team: 'A' },
+  { id: 'p2', name: 'معتز', score: 0, penalties: 0, team: 'A' },
+  { id: 'p3', name: 'أسامة', score: 0, penalties: 0, team: 'B' },
+  { id: 'p4', name: 'دابي', score: 0, penalties: 0, team: 'B' }
+]);
+
+let battleState = loadFromStorage(STORAGE_KEYS.battle, {
+  mode: 'solo', // 'solo' | 'teams'
+  teamAName: 'الحارة الشرقية',
+  teamBName: 'الحارة الغربية',
+  teamAScore: 0,
+  teamBScore: 0,
+  completedCount: 0,
+  logs: []
+});
+
+let soundEnabled = loadFromStorage(STORAGE_KEYS.sound, true);
+let activePlayerId = players[0]?.id || null;
+let roundNumber = 1;
+
+// Hero Card Preview State
+let heroPreviewMode = 'confession';
+let heroPreviewIndex = 0;
+
+// Dialog & Timer State
+let activeGame = 'confession';
+let currentQuestion = '';
+let previousQuestionIndex = -1;
+let timerDuration = 20;
+let timerRemaining = 20;
+let timerInterval = null;
+
+// DOM Elements
+const soundToggleBtn = document.querySelector('#sound-toggle');
+const soundIconEl = document.querySelector('#sound-icon');
+
+// Hero Elements
+const heroMainCard = document.querySelector('#hero-main-card');
+const heroMiniCard = document.querySelector('#hero-mini-card');
+const cycleHeroBtn = document.querySelector('#cycle-hero-card');
+const heroCardBadge = document.querySelector('#hero-card-badge');
+const heroCardCounter = document.querySelector('#hero-card-counter');
+const heroCardIcon = document.querySelector('#hero-card-icon');
+const heroCardQuestion = document.querySelector('#hero-card-question');
+const heroCardMode = document.querySelector('#hero-card-mode');
+const heroMiniIcon = document.querySelector('#hero-mini-icon');
+const heroMiniTitle = document.querySelector('#hero-mini-title');
+const heroMiniSub = document.querySelector('#hero-mini-sub');
+const heroAvatarsEl = document.querySelector('#hero-avatars');
+const heroSquadSummaryEl = document.querySelector('#hero-squad-summary');
+
+// Squad & Team Elements
+const modeSoloBtn = document.querySelector('#mode-solo-btn');
+const modeTeamsBtn = document.querySelector('#mode-teams-btn');
+const teamsBattleBoard = document.querySelector('#teams-battle-board');
+const teamANameInput = document.querySelector('#team-a-name');
+const teamBNameInput = document.querySelector('#team-b-name');
+const teamAScoreEl = document.querySelector('#team-a-score');
+const teamBScoreEl = document.querySelector('#team-b-score');
+const playerTeamSelect = document.querySelector('#player-team-select');
+const addPlayerForm = document.querySelector('#add-player-form');
+const playerNameInput = document.querySelector('#player-name-input');
+const playersGrid = document.querySelector('#players-grid');
+const pickRandomPlayerBtn = document.querySelector('#pick-random-player');
+const resetScoresBtn = document.querySelector('#reset-scores-btn');
+const currentTurnNameEl = document.querySelector('#current-turn-name');
+const currentTurnTeamEl = document.querySelector('#current-turn-team');
+const roundCounterEl = document.querySelector('#round-counter');
+
+// Activity Log Elements
+const activityFeedBox = document.querySelector('#activity-feed-box');
+const activityList = document.querySelector('#activity-list');
+const clearLogBtn = document.querySelector('#clear-log-btn');
+
+// Custom Questions Elements
+const customQuestionForm = document.querySelector('#custom-question-form');
+const customCategorySelect = document.querySelector('#custom-category');
+const customTextInput = document.querySelector('#custom-text');
+const customItemsList = document.querySelector('#custom-items-list');
+const customTotalCountEl = document.querySelector('#custom-total-count');
+const clearCustomBtn = document.querySelector('#clear-custom-btn');
+const confessionCountTag = document.querySelector('#confession-count-tag');
+const challengeCountTag = document.querySelector('#challenge-count-tag');
+
+// Play Dialog Elements
+const playDialog = document.querySelector('#play-dialog');
+const dialogTitle = document.querySelector('#dialog-title');
+const dialogEyebrow = document.querySelector('#dialog-eyebrow');
+const dialogPlayerPill = document.querySelector('#dialog-player-pill');
+const dialogIcon = document.querySelector('#dialog-icon');
+const dialogSubtitle = document.querySelector('#dialog-subtitle');
+const copyStatus = document.querySelector('#copy-status');
+const timerBox = document.querySelector('#timer-box');
+const timerDisplay = document.querySelector('#timer-display');
+const timerFill = document.querySelector('#timer-fill');
+const timerToggleBtn = document.querySelector('#timer-toggle-btn');
+const timerResetBtn = document.querySelector('#timer-reset-btn');
+const presetBtns = document.querySelectorAll('.preset-btn');
+const penaltyBox = document.querySelector('#penalty-box');
+const penaltyText = document.querySelector('#penalty-text');
+
+// Summary Dialog Elements
+const summaryDialog = document.querySelector('#summary-dialog');
+const openSummaryBtn = document.querySelector('#open-summary-btn');
+const closeSummaryBtn = document.querySelector('#close-summary-btn');
+const summaryWinnerLabel = document.querySelector('#summary-winner-label');
+const summaryWinnerName = document.querySelector('#summary-winner-name');
+const summaryWinnerScore = document.querySelector('#summary-winner-score');
+const statTopPlayer = document.querySelector('#stat-top-player');
+const statTopPenalties = document.querySelector('#stat-top-penalties');
+const statCompletedCount = document.querySelector('#stat-completed-count');
+const statRoundsCount = document.querySelector('#stat-rounds-count');
+const summaryStandings = document.querySelector('#summary-standings');
+const shareSummaryBtn = document.querySelector('#share-summary-btn');
+const newSessionFromSummaryBtn = document.querySelector('#new-session-from-summary');
+const summaryCopyStatus = document.querySelector('#summary-copy-status');
+
+// Helpers
+function loadFromStorage(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveToStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function saveBattleState() {
+  saveToStorage(STORAGE_KEYS.battle, battleState);
+}
+
+function getPool(mode) {
+  return [...defaultQuestions[mode], ...(customQuestions[mode] || [])];
+}
+
+function playTone(freq = 520, duration = 0.09, type = 'sine') {
+  if (!soundEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+  } catch {
+    // Ignore audio context restrictions
+  }
+}
+
+function addActivityLog(text) {
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('ar-YE', { hour: '2-digit', minute: '2-digit' });
+  battleState.logs.unshift({ text, time: timeStr });
+  battleState.logs = battleState.logs.slice(0, 6);
+  saveBattleState();
+  renderActivityLog();
+renderExtras();
+}
+
+function renderActivityLog() {
+  if (!battleState.logs || battleState.logs.length === 0) {
+    activityFeedBox.hidden = true;
+    return;
+  }
+  activityFeedBox.hidden = false;
+  activityList.innerHTML = battleState.logs
+    .map(item => `<li><span>${escapeHtml(item.text)}</span><time>${escapeHtml(item.time)}</time></li>`)
+    .join('');
+}
+
+clearLogBtn.addEventListener('click', () => {
+  battleState.logs = [];
+  saveBattleState();
+  renderActivityLog();
+});
+
+// Sound Toggle
+function updateSoundUI() {
+  soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+  soundIconEl.textContent = soundEnabled ? '🔊' : '🔇';
+}
+
+soundToggleBtn.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  saveToStorage(STORAGE_KEYS.sound, soundEnabled);
+  updateSoundUI();
+  if (soundEnabled) playTone(660, 0.1);
+});
+
+// Hero Card Logic
+function renderHeroCard() {
+  const pool = getPool(heroPreviewMode);
+  if (heroPreviewIndex >= pool.length) heroPreviewIndex = 0;
+
+  const isChallenge = heroPreviewMode === 'challenge';
+  heroMainCard.classList.toggle('is-challenge', isChallenge);
+  heroCardBadge.textContent = isChallenge ? 'قدّها ولا لا؟' : 'جاهز تعترف؟';
+  heroCardCounter.textContent = `${String(heroPreviewIndex + 1).padStart(2, '0')} / ${String(pool.length).padStart(2, '0')}`;
+  heroCardIcon.textContent = isChallenge ? '⚡' : '؟';
+  heroCardQuestion.textContent = pool[heroPreviewIndex];
+  heroCardMode.textContent = isChallenge ? 'تحدي الحارة' : 'كرسي الاعتراف';
+
+  heroMiniIcon.textContent = isChallenge ? '؟' : '⚡';
+  heroMiniTitle.textContent = isChallenge ? 'كرسي الاعتراف' : 'تحدي الحارة';
+  heroMiniSub.textContent = 'اضغط للتبديل بين اللعبتين';
+}
+
+cycleHeroBtn.addEventListener('click', () => {
+  const pool = getPool(heroPreviewMode);
+  heroPreviewIndex = (heroPreviewIndex + 1) % pool.length;
+  renderHeroCard();
+  playTone(580, 0.07);
+});
+
+heroMiniCard.addEventListener('click', () => {
+  heroPreviewMode = heroPreviewMode === 'confession' ? 'challenge' : 'confession';
+  heroPreviewIndex = 0;
+  renderHeroCard();
+  playTone(480, 0.08);
+});
+
+heroMainCard.addEventListener('click', () => {
+  const pool = getPool(heroPreviewMode);
+  openGame(heroPreviewMode, pool[heroPreviewIndex]);
+});
+
+heroMainCard.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    const pool = getPool(heroPreviewMode);
+    openGame(heroPreviewMode, pool[heroPreviewIndex]);
+  }
+});
+
+// Mode & Team Battle Logic
+function renderBattleUI() {
+  const isTeams = battleState.mode === 'teams';
+  modeSoloBtn.classList.toggle('active', !isTeams);
+  modeTeamsBtn.classList.toggle('active', isTeams);
+  teamsBattleBoard.hidden = !isTeams;
+  playerTeamSelect.hidden = !isTeams;
+
+  teamANameInput.value = battleState.teamAName;
+  teamBNameInput.value = battleState.teamBName;
+  teamAScoreEl.textContent = battleState.teamAScore;
+  teamBScoreEl.textContent = battleState.teamBScore;
+
+  if (playerTeamSelect.options[0]) playerTeamSelect.options[0].textContent = battleState.teamAName;
+  if (playerTeamSelect.options[1]) playerTeamSelect.options[1].textContent = battleState.teamBName;
+}
+
+modeSoloBtn.addEventListener('click', () => {
+  battleState.mode = 'solo';
+  saveBattleState();
+  renderBattleUI();
+  renderPlayers();
+  playTone(500, 0.07);
+});
+
+modeTeamsBtn.addEventListener('click', () => {
+  battleState.mode = 'teams';
+  saveBattleState();
+  renderBattleUI();
+  renderPlayers();
+  playTone(620, 0.08);
+});
+
+teamANameInput.addEventListener('input', () => {
+  battleState.teamAName = teamANameInput.value.trim() || 'الفريق الأول';
+  saveBattleState();
+  playerTeamSelect.options[0].textContent = battleState.teamAName;
+  renderPlayers();
+});
+
+teamBNameInput.addEventListener('input', () => {
+  battleState.teamBName = teamBNameInput.value.trim() || 'الفريق الثاني';
+  saveBattleState();
+  playerTeamSelect.options[1].textContent = battleState.teamBName;
+  renderPlayers();
+});
+
+document.querySelectorAll('[data-team-adjust]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const team = btn.dataset.teamAdjust;
+    const delta = Number(btn.dataset.delta);
+    if (team === 'A') {
+      battleState.teamAScore = Math.max(0, battleState.teamAScore + delta);
+    } else {
+      battleState.teamBScore = Math.max(0, battleState.teamBScore + delta);
     }
-  };
-  const write = (key, value) => {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
-  };
-  const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[char]);
-
-  const custom = read(KEYS.custom, { confession: [], challenge: [] });
-  const players = read(KEYS.players, [
-    { id: 'p1', name: 'حمود', score: 0, penalties: 0, team: 'A' },
-    { id: 'p2', name: 'معتز', score: 0, penalties: 0, team: 'A' },
-    { id: 'p3', name: 'أسامة', score: 0, penalties: 0, team: 'B' },
-    { id: 'p4', name: 'دابي', score: 0, penalties: 0, team: 'B' }
-  ]);
-  const state = read(KEYS.battle, {
-    mode: 'solo', teamAName: 'الحارة الشرقية', teamBName: 'الحارة الغربية',
-    teamAScore: 0, teamBScore: 0, completedCount: 0, logs: []
+    saveBattleState();
+    renderBattleUI();
+    playTone(delta > 0 ? 700 : 400, 0.07);
   });
+});
 
-  let soundEnabled = read(KEYS.sound, true);
-  let activePlayerId = players[0] ? players[0].id : null;
-  let roundNumber = 1;
-  let previewType = 'confession';
-  let previewIndex = 0;
-  let activeGame = 'confession';
-  let currentQuestion = '';
-  let previousIndex = -1;
-  let timerDuration = 20;
-  let timerRemaining = 20;
-  let timerInterval = null;
+// Squad & Scoreboard Logic
+function getActivePlayer() {
+  return players.find(p => p.id === activePlayerId) || null;
+}
 
-  const getPlayer = () => players.find((player) => player.id === activePlayerId) || null;
-  const teamName = (team) => team === 'B' ? state.teamBName : state.teamAName;
-  const getPool = (type) => banks[type].concat(custom[type] || []);
-  const savePlayers = () => write(KEYS.players, players);
-  const saveState = () => write(KEYS.battle, state);
+function getTeamLabel(teamKey) {
+  return teamKey === 'B' ? battleState.teamBName : battleState.teamAName;
+}
 
-  function playTone(frequency, duration, type) {
-    if (!soundEnabled) return;
-    try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      const context = new AudioContextClass();
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      oscillator.type = type || 'sine';
-      oscillator.frequency.value = frequency || 520;
-      gain.gain.setValueAtTime(0.07, context.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + (duration || 0.09));
-      oscillator.connect(gain);
-      gain.connect(context.destination);
-      oscillator.start();
-      oscillator.stop(context.currentTime + (duration || 0.09));
-    } catch {}
+function updateTurnUI() {
+  const active = getActivePlayer();
+  const isTeams = battleState.mode === 'teams';
+
+  currentTurnNameEl.textContent = active ? active.name : 'أضف لاعبين أو العبوا جماعي';
+  roundCounterEl.textContent = `الجولة ${roundNumber}`;
+
+  if (active && isTeams) {
+    const teamName = getTeamLabel(active.team);
+    currentTurnTeamEl.hidden = false;
+    currentTurnTeamEl.textContent = teamName;
+    dialogPlayerPill.textContent = `الدور: ${active.name} (${teamName})`;
+  } else {
+    currentTurnTeamEl.hidden = true;
+    dialogPlayerPill.textContent = active ? `الدور: ${active.name}` : 'الدور: الشلة';
   }
 
-  function addLog(message) {
-    const time = new Date().toLocaleTimeString('ar-YE', { hour: '2-digit', minute: '2-digit' });
-    state.logs.unshift({ text: message, time: time });
-    state.logs = state.logs.slice(0, 6);
-    saveState();
-    renderLog();
+  if (players.length > 0) {
+    heroAvatarsEl.innerHTML = players
+      .slice(0, 4)
+      .map(p => `<i>${escapeHtml(p.name.trim().charAt(0))}</i>`)
+      .join('');
+    heroSquadSummaryEl.textContent = isTeams
+      ? `${battleState.teamAName} (${battleState.teamAScore}) × ${battleState.teamBName} (${battleState.teamBScore})`
+      : `الشلة جاهزة (${players.length} لاعبين) — الدور على ${active ? active.name : players[0].name}`;
+  } else {
+    heroAvatarsEl.innerHTML = '<i>ح</i><i>م</i><i>ع</i>';
+    heroSquadSummaryEl.textContent = 'اللعبة أحلى لما تكون الشلة كاملة!';
+  }
+}
+
+function renderPlayers() {
+  if (players.length === 0) {
+    playersGrid.innerHTML = `<p style="color:var(--muted);font-size:13px;grid-column:1/-1;text-align:center;margin:10px 0;">ما فيه لاعبين حالياً. أضف أسماء أصحابك من الأعلى!</p>`;
+    activePlayerId = null;
+    updateTurnUI();
+    return;
   }
 
-  function renderLog() {
-    const box = $('#activity-feed-box');
-    const list = $('#activity-list');
-    if (!box || !list) return;
-    box.hidden = !state.logs.length;
-    list.innerHTML = state.logs.map((entry) =>
-      '<li><span>' + escapeHTML(entry.text) + '</span><time>' +
-      escapeHTML(entry.time) + '</time></li>'
-    ).join('');
+  if (!players.some(p => p.id === activePlayerId)) {
+    activePlayerId = players[0].id;
   }
 
-  function updateTurn() {
-    const player = getPlayer();
-    $('#current-turn-name').textContent = player ? player.name : 'لم يتم اختيار لاعب بعد';
-    $('#current-turn-team').hidden = state.mode !== 'teams' || !player;
-    $('#current-turn-team').textContent = player ? teamName(player.team) : '';
-    $('#round-counter').textContent = 'الجولة ' + roundNumber;
-    $('#dialog-player-pill').textContent = player
-      ? (state.mode === 'teams' ? 'الدور: ' + player.name + ' — ' + teamName(player.team) : 'الدور: ' + player.name)
-      : 'الدور: الشلة';
-  }
+  const maxScore = Math.max(...players.map(p => p.score));
+  const isTeams = battleState.mode === 'teams';
 
-  function renderHero() {
-    const pool = getPool(previewType);
-    if (!pool.length) return;
-    previewIndex = previewIndex % pool.length;
-    const challenge = previewType === 'challenge';
-    $('#hero-card-badge').textContent = challenge ? 'جاهز للتحدي؟' : 'جاهز تعترف؟';
-    $('#hero-card-counter').textContent =
-      String(previewIndex + 1).padStart(2, '0') + ' / ' + String(pool.length).padStart(2, '0');
-    $('#hero-card-icon').textContent = challenge ? '⚡' : '؟';
-    $('#hero-card-question').textContent = pool[previewIndex];
-    $('#hero-card-mode').textContent = challenge ? 'تحدي الحارة' : 'كرسي الاعتراف';
-    $('#hero-main-card').classList.toggle('is-challenge', challenge);
-    $('#hero-mini-icon').textContent = challenge ? '؟' : '⚡';
-    $('#hero-mini-title').textContent = challenge ? 'كرسي الاعتراف' : 'تحدي الحارة';
-    $('#hero-mini-sub').textContent = 'اضغط للتبديل بين اللعبتين';
-  }
+  playersGrid.innerHTML = players.map(player => {
+    const isActive = player.id === activePlayerId;
+    const isLeader = maxScore > 0 && player.score === maxScore;
+    const teamKey = player.team === 'B' ? 'B' : 'A';
 
-  function renderPlayers() {
-    const grid = $('#players-grid');
-    const maxScore = players.length ? Math.max.apply(null, players.map((player) => Number(player.score) || 0)) : 0;
+    return `
+      <div class="player-card ${isActive ? 'is-active' : ''}" data-player-id="${player.id}">
+        <div class="player-top">
+          <div class="player-info">
+            <span class="player-avatar">${escapeHtml(player.name.charAt(0))}</span>
+            <span class="player-name" title="${escapeHtml(player.name)}">
+              ${escapeHtml(player.name)}
+              ${isLeader ? '<span class="leader-crown" title="المتصدر">👑</span>' : ''}
+            </span>
+          </div>
+          <button class="remove-player-btn" type="button" data-action="remove" aria-label="حذف ${escapeHtml(player.name)}">×</button>
+        </div>
 
-    if (!players.length) {
-      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#ada3bc">أضف أسماء الشلة لبدء اللعب.</p>';
-    } else {
-      grid.innerHTML = players.map((player) => {
-        const isActive = player.id === activePlayerId;
-        const isLeader = maxScore > 0 && player.score === maxScore;
-        const team = player.team === 'B' ? 'B' : 'A';
-        const teamClass = team === 'B' ? ' is-team-b' : '';
-        const teamBadge = state.mode === 'teams'
-          ? '<div class="player-team-row"><span>الفريق</span><button class="team-toggle-pill' + teamClass +
-            '" type="button" data-action="toggle-team">' + escapeHTML(teamName(team)) + '</button></div>'
-          : '';
-        return '<article class="player-card' + (isActive ? ' is-active' : '') + '" data-player-id="' + escapeHTML(player.id) + '">' +
-          '<div class="player-top"><div class="player-info">' +
-          '<span class="player-avatar">' + escapeHTML(player.name.slice(0, 1)) + '</span>' +
-          '<span class="player-name" title="' + escapeHTML(player.name) + '">' + escapeHTML(player.name) +
-          (isLeader ? ' <span class="leader-crown">👑</span>' : '') + '</span></div>' +
-          '<button class="remove-player-btn" type="button" data-action="remove" aria-label="حذف ' + escapeHTML(player.name) + '">×</button></div>' +
-          teamBadge +
-          '<div class="player-bottom"><span class="score-pill">' + (Number(player.score) || 0) + ' نقطة</span>' +
-          '<div class="score-controls"><button class="set-turn-btn" type="button" data-action="turn">' +
-          (isActive ? 'الدور الحالي' : 'اختيار الدور') + '</button>' +
-          '<button class="score-btn" type="button" data-action="minus" aria-label="إنقاص نقطة">−</button>' +
-          '<button class="score-btn" type="button" data-action="plus" aria-label="إضافة نقطة">+</button></div></div></article>';
-      }).join('');
-    }
+        ${isTeams ? `
+          <div class="player-team-row">
+            <span>الفريق:</span>
+            <button type="button" class="team-toggle-pill ${teamKey === 'B' ? 'is-team-b' : ''}" data-action="toggle-team" title="اضغط لنقل اللاعب للفريق الآخر">
+              ${escapeHtml(getTeamLabel(teamKey))} ⇄
+            </button>
+          </div>
+        ` : ''}
 
-    const avatars = $('#hero-avatars');
-    avatars.innerHTML = players.slice(0, 4).map((player) => '<i>' + escapeHTML(player.name.slice(0, 1)) + '</i>').join('');
-    $('#hero-squad-summary').textContent = players.length
-      ? players.length + ' لاعبين جاهزين للّعب'
-      : 'اللعبة أحلى لما تكون الشلة كاملة!';
-  }
+        <div class="player-bottom">
+          <span class="score-pill">${player.score} نقطة</span>
+          <div class="score-controls">
+            <button class="set-turn-btn" type="button" data-action="turn">${isActive ? 'عليه الدور' : 'اختره'}</button>
+            <button class="score-btn" type="button" data-action="minus" aria-label="إنقاص نقطة">-</button>
+            <button class="score-btn" type="button" data-action="plus" aria-label="زيادة نقطة">+</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
 
-  function renderBattle() {
-    const isTeams = state.mode === 'teams';
-    $('#mode-solo-btn').classList.toggle('active', !isTeams);
-    $('#mode-teams-btn').classList.toggle('active', isTeams);
-    $('#teams-battle-board').hidden = !isTeams;
-    $('#player-team-select').hidden = !isTeams;
-    $('#team-a-name').value = state.teamAName;
-    $('#team-b-name').value = state.teamBName;
-    $('#team-a-score').textContent = state.teamAScore;
-    $('#team-b-score').textContent = state.teamBScore;
-    $('#player-team-select').options[0].textContent = state.teamAName;
-    $('#player-team-select').options[1].textContent = state.teamBName;
-    updateTurn();
-  }
+  updateTurnUI();
+  if (typeof renderWheelPlayer === 'function') renderWheelPlayer();
+  if (typeof renderExtras === 'function') renderExtras();
+}
 
-  function renderCounts() {
-    $('#confession-count-tag').textContent = getPool('confession').length + ' سؤال واعتراف';
-    $('#challenge-count-tag').textContent = getPool('challenge').length + ' تحدي';
-  }
+addPlayerForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = playerNameInput.value.trim();
+  if (!name) return;
 
-  function renderCustom() {
-    const all = [];
-    ['confession', 'challenge'].forEach((type) => {
-      (custom[type] || []).forEach((text, index) => all.push({ type, text, index }));
-    });
-    $('#custom-total-count').textContent = all.length;
-    $('#clear-custom-btn').hidden = all.length === 0;
-    if (!all.length) {
-      $('#custom-items-list').innerHTML =
-        '<li class="empty-custom">ما أضفت أسئلة خاصة بعد. اكتب أول سؤال من هنا!</li>';
-    } else {
-      $('#custom-items-list').innerHTML = all.map((item) =>
-        '<li><div class="custom-item-meta"><span class="custom-badge' +
-        (item.type === 'challenge' ? ' is-challenge' : '') + '">' +
-        (item.type === 'challenge' ? 'تحدي' : 'اعتراف') + '</span><span class="custom-item-text" title="' +
-        escapeHTML(item.text) + '">' + escapeHTML(item.text) + '</span></div>' +
-        '<button type="button" class="text-danger-btn" data-custom-type="' + item.type +
-        '" data-custom-index="' + item.index + '">حذف</button></li>'
-      ).join('');
-    }
-    renderCounts();
-    renderHero();
-  }
+  const newPlayer = {
+    id: 'p_' + Date.now(),
+    name,
+    score: 0,
+    penalties: 0,
+    team: playerTeamSelect.value || 'A'
+  };
+  players.push(newPlayer);
+  if (!activePlayerId) activePlayerId = newPlayer.id;
 
-  function setQuestion(forcedQuestion) {
-    const pool = getPool(activeGame);
-    if (!pool.length) return;
-    if (forcedQuestion) {
-      currentQuestion = forcedQuestion;
-    } else {
-      let index = Math.floor(Math.random() * pool.length);
-      if (pool.length > 1 && index === previousIndex) index = (index + 1) % pool.length;
-      previousIndex = index;
-      currentQuestion = pool[index];
-    }
-    $('#dialog-title').textContent = currentQuestion;
-    $('#copy-status').textContent = '';
-    $('#penalty-box').hidden = true;
-    resetTimer(timerDuration);
-  }
+  saveToStorage(STORAGE_KEYS.players, players);
+  playerNameInput.value = '';
+  renderPlayers();
+  playTone(620, 0.08);
+});
 
-  function openGame(type, forcedQuestion) {
-    activeGame = type;
-    previousIndex = -1;
-    const challenge = type === 'challenge';
-    $('#dialog-eyebrow').textContent = challenge ? '⚡ تحدي الحارة' : '؟ كرسي الاعتراف';
-    $('#dialog-icon').textContent = challenge ? '⚡' : '؟';
-    $('#dialog-subtitle').textContent = challenge
-      ? 'نفّذ التحدي قبل ما يخلص الوقت!'
-      : 'جاوب بصراحة… أو اسحب عقوبة!';
-    $('#timer-box').hidden = !challenge;
-    updateTurn();
-    setQuestion(forcedQuestion);
-    const dialog = $('#play-dialog');
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-    playTone(560, 0.09);
-  }
+playersGrid.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const card = btn.closest('.player-card');
+  if (!card) return;
+  const id = card.dataset.playerId;
+  const action = btn.dataset.action;
 
-  function pickNextPlayer(excludeCurrent) {
-    if (!players.length) {
-      activePlayerId = null;
+  if (action === 'remove') {
+    players = players.filter(p => p.id !== id);
+    saveToStorage(STORAGE_KEYS.players, players);
+    renderPlayers();
+  } else if (action === 'plus') {
+    const p = players.find(item => item.id === id);
+    if (p) {
+      p.score += 1;
+      if (battleState.mode === 'teams') {
+        if (p.team === 'B') battleState.teamBScore += 1;
+        else battleState.teamAScore += 1;
+        saveBattleState();
+        renderBattleUI();
+      }
+      saveToStorage(STORAGE_KEYS.players, players);
       renderPlayers();
-      updateTurn();
-      return;
+      playTone(720, 0.08);
     }
-    let candidates = players;
-    const current = getPlayer();
-    if (state.mode === 'teams' && current) {
-      const opposite = players.filter((player) => player.team !== current.team);
-      if (opposite.length) candidates = opposite;
-    } else if (excludeCurrent && players.length > 1) {
-      candidates = players.filter((player) => player.id !== activePlayerId);
+  } else if (action === 'minus') {
+    const p = players.find(item => item.id === id);
+    if (p && p.score > 0) {
+      p.score -= 1;
+      if (battleState.mode === 'teams') {
+        if (p.team === 'B') battleState.teamBScore = Math.max(0, battleState.teamBScore - 1);
+        else battleState.teamAScore = Math.max(0, battleState.teamAScore - 1);
+        saveBattleState();
+        renderBattleUI();
+      }
+      saveToStorage(STORAGE_KEYS.players, players);
+      renderPlayers();
     }
+  } else if (action === 'turn') {
+    activePlayerId = id;
+    renderPlayers();
+    playTone(540, 0.07);
+  } else if (action === 'toggle-team') {
+    const p = players.find(item => item.id === id);
+    if (p) {
+      p.team = p.team === 'B' ? 'A' : 'B';
+      saveToStorage(STORAGE_KEYS.players, players);
+      renderPlayers();
+      playTone(560, 0.07);
+    }
+  }
+});
+
+function pickRandomTurn(animate = true) {
+  if (players.length === 0) return;
+  if (players.length === 1) {
+    activePlayerId = players[0].id;
+    renderPlayers();
+    return;
+  }
+
+  if (!animate) {
+    const candidates = players.filter(p => p.id !== activePlayerId);
     const chosen = candidates[Math.floor(Math.random() * candidates.length)];
     activePlayerId = chosen.id;
     renderPlayers();
-    updateTurn();
+    return;
   }
 
-  function adjustTeamScore(team, delta) {
-    const key = team === 'B' ? 'teamBScore' : 'teamAScore';
-    state[key] = Math.max(0, (Number(state[key]) || 0) + delta);
-    saveState();
-    renderBattle();
-  }
+  let ticks = 0;
+  const maxTicks = 10;
+  const cards = document.querySelectorAll('.player-card');
+  const shuffleTimer = setInterval(() => {
+    cards.forEach(c => c.classList.remove('is-shuffling'));
+    const randIndex = Math.floor(Math.random() * players.length);
+    if (cards[randIndex]) cards[randIndex].classList.add('is-shuffling');
+    playTone(400 + ticks * 30, 0.04);
+    ticks++;
 
-  function formatTime(seconds) {
-    return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' +
-      String(seconds % 60).padStart(2, '0');
-  }
-
-  function updateTimer() {
-    $('#timer-display').textContent = timerRemaining <= 0 ? 'انتهى الوقت!' : formatTime(timerRemaining);
-    $('#timer-display').classList.toggle('is-urgent', timerRemaining <= 5 && timerRemaining > 0);
-    $('#timer-fill').style.width = (timerDuration ? timerRemaining / timerDuration * 100 : 0) + '%';
-  }
-
-  function stopTimer() {
-    if (timerInterval) clearInterval(timerInterval);
-    timerInterval = null;
-    $('#timer-toggle-btn').textContent = 'ابدأ المؤقت ▶';
-  }
-
-  function resetTimer(duration) {
-    stopTimer();
-    if (duration) timerDuration = duration;
-    timerRemaining = timerDuration;
-    updateTimer();
-  }
-
-  function resetSession() {
-    players.forEach((player) => {
-      player.score = 0;
-      player.penalties = 0;
-    });
-    state.teamAScore = 0;
-    state.teamBScore = 0;
-    state.completedCount = 0;
-    state.logs = [];
-    roundNumber = 1;
-    savePlayers();
-    saveState();
-    renderPlayers();
-    renderBattle();
-    renderLog();
-  }
-
-  function summaryData() {
-    const sorted = players.slice().sort((a, b) => (b.score || 0) - (a.score || 0));
-    const top = sorted.length && sorted[0].score > 0 ? sorted[0] : null;
-    const penaltiesSorted = players.slice().sort((a, b) => (b.penalties || 0) - (a.penalties || 0));
-    const penaltyLeader = penaltiesSorted.length && penaltiesSorted[0].penalties > 0 ? penaltiesSorted[0] : null;
-    let winnerLabel = 'المتصدر';
-    let winnerName = top ? top.name : 'كل الشلة فايزة!';
-    let winnerScore = top ? top.score + ' نقطة' : 'جلسة وناسة';
-    if (state.mode === 'teams') {
-      winnerLabel = 'الفريق الفائز';
-      if (state.teamAScore > state.teamBScore) {
-        winnerName = state.teamAName;
-      } else if (state.teamBScore > state.teamAScore) {
-        winnerName = state.teamBName;
-      } else {
-        winnerName = 'تعادل حماس بين الفريقين!';
-      }
-      winnerScore = state.teamAScore + ' × ' + state.teamBScore;
-    }
-    return { sorted, top, penaltyLeader, winnerLabel, winnerName, winnerScore };
-  }
-
-  function showSummary() {
-    const data = summaryData();
-    $('#summary-winner-label').textContent = data.winnerLabel;
-    $('#summary-winner-name').textContent = data.winnerName;
-    $('#summary-winner-score').textContent = data.winnerScore;
-    $('#stat-top-player').textContent = data.top ? data.top.name + ' (' + data.top.score + ')' : 'لا يوجد بعد';
-    $('#stat-top-penalties').textContent = data.penaltyLeader
-      ? data.penaltyLeader.name + ' (' + data.penaltyLeader.penalties + ')'
-      : 'ولا عقوبة!';
-    $('#stat-completed-count').textContent = state.completedCount;
-    $('#stat-rounds-count').textContent = roundNumber;
-    $('#summary-standings').hidden = !data.sorted.length;
-    $('#summary-standings').innerHTML = data.sorted.map((player, index) =>
-      '<div class="standing-row"><span>' + (index + 1) + '. ' + escapeHTML(player.name) +
-      (state.mode === 'teams' ? ' — ' + escapeHTML(teamName(player.team)) : '') +
-      '</span><strong>' + player.score + ' نقطة</strong></div>'
-    ).join('');
-    $('#summary-copy-status').textContent = '';
-    const dialog = $('#summary-dialog');
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-  }
-
-  async function shareText(title, text, statusElement) {
-    try {
-      if (navigator.share) {
-        await navigator.share({ title, text });
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        throw new Error('Clipboard unavailable');
-      }
-      statusElement.textContent = 'تمت المشاركة أو نسخ النص بنجاح.';
-    } catch (error) {
-      statusElement.textContent = error && error.name === 'AbortError'
-        ? 'تم إلغاء المشاركة.'
-        : 'تعذر النسخ التلقائي. يمكنك تحديد النص ونسخه يدوياً.';
-    }
-  }
-
-  // Sound toggle
-  $('#sound-toggle').addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    write(KEYS.sound, soundEnabled);
-    $('#sound-toggle').setAttribute('aria-pressed', String(soundEnabled));
-    $('#sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
-    playTone(650, 0.08);
-  });
-  $('#sound-toggle').setAttribute('aria-pressed', String(soundEnabled));
-  $('#sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
-
-  // Hero preview interactions
-  $('#cycle-hero-card').addEventListener('click', () => {
-    const pool = getPool(previewType);
-    previewIndex = (previewIndex + 1) % pool.length;
-    renderHero();
-  });
-  $('#hero-mini-card').addEventListener('click', () => {
-    previewType = previewType === 'confession' ? 'challenge' : 'confession';
-    previewIndex = 0;
-    renderHero();
-  });
-  $('#hero-main-card').addEventListener('click', () => {
-    const pool = getPool(previewType);
-    openGame(previewType, pool[previewIndex % pool.length]);
-  });
-  $('#hero-main-card').addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      const pool = getPool(previewType);
-      openGame(previewType, pool[previewIndex % pool.length]);
-    }
-  });
-
-  // Player and team management
-  $('#mode-solo-btn').addEventListener('click', () => {
-    state.mode = 'solo';
-    saveState();
-    renderBattle();
-    renderPlayers();
-  });
-  $('#mode-teams-btn').addEventListener('click', () => {
-    state.mode = 'teams';
-    players.forEach((player, index) => {
-      if (!player.team) player.team = index % 2 ? 'B' : 'A';
-    });
-    savePlayers();
-    saveState();
-    renderBattle();
-    renderPlayers();
-  });
-  $('#team-a-name').addEventListener('change', () => {
-    state.teamAName = $('#team-a-name').value.trim() || 'الفريق الأول';
-    saveState();
-    renderBattle();
-    renderPlayers();
-  });
-  $('#team-b-name').addEventListener('change', () => {
-    state.teamBName = $('#team-b-name').value.trim() || 'الفريق الثاني';
-    saveState();
-    renderBattle();
-    renderPlayers();
-  });
-  document.querySelectorAll('[data-team-adjust]').forEach((button) => {
-    button.addEventListener('click', () => adjustTeamScore(button.dataset.teamAdjust, Number(button.dataset.delta)));
-  });
-
-  $('#add-player-form').addEventListener('submit', (event) => {
-    event.preventDefault();
-    const input = $('#player-name-input');
-    const name = input.value.trim();
-    if (!name) return;
-    if (players.some((player) => player.name.toLocaleLowerCase() === name.toLocaleLowerCase())) {
-      input.setCustomValidity('هذا الاسم موجود بالفعل');
-      input.reportValidity();
-      input.setCustomValidity('');
-      return;
-    }
-    const player = {
-      id: 'player-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
-      name,
-      score: 0,
-      penalties: 0,
-      team: state.mode === 'teams' ? $('#player-team-select').value : 'A'
-    };
-    players.push(player);
-    if (!activePlayerId) activePlayerId = player.id;
-    input.value = '';
-    savePlayers();
-    renderPlayers();
-    updateTurn();
-    addLog('انضم ' + name + ' إلى الحارة');
-  });
-
-  $('#players-grid').addEventListener('click', (event) => {
-    const button = event.target.closest('button[data-action]');
-    if (!button) return;
-    const card = button.closest('.player-card');
-    const player = players.find((item) => item.id === card.dataset.playerId);
-    if (!player) return;
-    const action = button.dataset.action;
-    if (action === 'remove') {
-      players.splice(players.indexOf(player), 1);
-      if (activePlayerId === player.id) activePlayerId = players[0] ? players[0].id : null;
-      savePlayers();
-      renderPlayers();
-      updateTurn();
-      addLog('تم حذف ' + player.name + ' من الشلة');
-    } else if (action === 'turn') {
-      activePlayerId = player.id;
-      renderPlayers();
-      updateTurn();
-    } else if (action === 'plus' || action === 'minus') {
-      const delta = action === 'plus' ? 1 : -1;
-      player.score = Math.max(0, (Number(player.score) || 0) + delta);
-      if (state.mode === 'teams') adjustTeamScore(player.team, delta);
-      savePlayers();
-      renderPlayers();
-    } else if (action === 'toggle-team' && state.mode === 'teams') {
-      player.team = player.team === 'B' ? 'A' : 'B';
-      savePlayers();
-      renderPlayers();
-      updateTurn();
-    }
-  });
-
-  $('#pick-random-player').addEventListener('click', () => {
-    pickNextPlayer(false);
-    playTone(620, 0.08);
-  });
-  $('#reset-scores-btn').addEventListener('click', () => {
-    if (window.confirm('هل تريد تصفير جميع النقاط وبدء جولة جديدة؟')) {
-      resetSession();
-      playTone(360, 0.1);
-    }
-  });
-  $('#clear-log-btn').addEventListener('click', () => {
-    state.logs = [];
-    saveState();
-    renderLog();
-  });
-
-  // Custom questions
-  $('#custom-question-form').addEventListener('submit', (event) => {
-    event.preventDefault();
-    const type = $('#custom-category').value;
-    const text = $('#custom-text').value.trim();
-    if (!text) return;
-    custom[type] = custom[type] || [];
-    custom[type].push(text);
-    write(KEYS.custom, custom);
-    $('#custom-text').value = '';
-    renderCustom();
-    addLog('تمت إضافة سؤال جديد إلى ' + (type === 'challenge' ? 'التحديات' : 'الاعترافات'));
-  });
-  $('#custom-items-list').addEventListener('click', (event) => {
-    const button = event.target.closest('button[data-custom-type]');
-    if (!button) return;
-    const type = button.dataset.customType;
-    const index = Number(button.dataset.customIndex);
-    custom[type].splice(index, 1);
-    write(KEYS.custom, custom);
-    renderCustom();
-  });
-  $('#clear-custom-btn').addEventListener('click', () => {
-    if (!window.confirm('هل تريد حذف كل الأسئلة التي أضفتها؟')) return;
-    custom.confession = [];
-    custom.challenge = [];
-    write(KEYS.custom, custom);
-    renderCustom();
-  });
-
-  // Game entry points
-  document.querySelectorAll('[data-game]').forEach((button) => {
-    button.addEventListener('click', () => openGame(button.dataset.game));
-  });
-  $('#next-question').addEventListener('click', () => {
-    setQuestion();
-    playTone(520, 0.07);
-  });
-  $('#switch-turn-dialog').addEventListener('click', () => {
-    if (!players.length) {
-      $('#copy-status').textContent = 'أضف أسماء الشلة من قسم شلة الليلة أولاً.';
-      return;
-    }
-    pickNextPlayer(true);
-    roundNumber += 1;
-    updateTurn();
-    setQuestion();
-  });
-
-  // Challenge timer
-  $('#timer-toggle-btn').addEventListener('click', () => {
-    if (timerInterval) {
-      stopTimer();
-      return;
-    }
-    if (timerRemaining <= 0) timerRemaining = timerDuration;
-    $('#timer-toggle-btn').textContent = 'إيقاف المؤقت ⏸';
-    playTone(600, 0.08);
-    timerInterval = window.setInterval(() => {
-      timerRemaining -= 1;
-      updateTimer();
-      if (timerRemaining <= 5 && timerRemaining > 0) playTone(500, 0.06);
-      if (timerRemaining <= 0) {
-        stopTimer();
-        $('#timer-display').textContent = 'انتهى الوقت! ⏰';
-        playTone(320, 0.35, 'sawtooth');
-      }
-    }, 1000);
-  });
-  $('#timer-reset-btn').addEventListener('click', () => resetTimer(timerDuration));
-  document.querySelectorAll('.preset-btn').forEach((button) => {
-    button.addEventListener('click', () => {
-      document.querySelectorAll('.preset-btn').forEach((item) => item.classList.remove('active'));
-      button.classList.add('active');
-      resetTimer(Number(button.dataset.seconds));
-    });
-  });
-
-  // Turn outcomes and dialog controls
-  $('#complete-turn-btn').addEventListener('click', () => {
-    stopTimer();
-    const player = getPlayer();
-    state.completedCount += 1;
-    if (player) {
-      player.score = (Number(player.score) || 0) + 1;
-      if (state.mode === 'teams') adjustTeamScore(player.team, 1);
-      savePlayers();
-      addLog('✔ ' + player.name + ' أنجز ' + (activeGame === 'challenge' ? 'تحدي' : 'اعتراف') + ' (+1 نقطة)');
-      pickNextPlayer(true);
+    if (ticks >= maxTicks) {
+      clearInterval(shuffleTimer);
+      const candidates = players.filter(p => p.id !== activePlayerId);
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      activePlayerId = chosen.id;
       roundNumber += 1;
-      $('#copy-status').textContent = 'كفو! '+ player.name + ' حصل على نقطة. الدور انتقل للاعب التالي.';
-    } else {
-      addLog('✔ الشلة أنجزت الجولة');
-      $('#copy-status').textContent = 'كفو! تم إنجاز الجولة بنجاح.';
+      renderPlayers();
+      playTone(780, 0.14);
     }
-    saveState();
-    renderBattle();
-    renderPlayers();
-    playTone(820, 0.14);
-    window.setTimeout(() => {
-      if ($('#play-dialog').open) setQuestion();
-    }, 900);
-  });
+  }, 75);
+}
 
-  $('#penalty-turn-btn').addEventListener('click', () => {
-    stopTimer();
-    const penalty = penalties[Math.floor(Math.random() * penalties.length)];
-    $('#penalty-text').textContent = penalty;
-    $('#penalty-box').hidden = false;
-    const player = getPlayer();
-    if (player) {
-      player.penalties = (Number(player.penalties) || 0) + 1;
-      savePlayers();
-      addLog('🎲 ' + player.name + ' سحب عقوبة');
-    } else {
-      addLog('🎲 تم سحب عقوبة للجولة');
-    }
-    playTone(340, 0.18, 'triangle');
-  });
+pickRandomPlayerBtn.addEventListener('click', () => pickRandomTurn(true));
 
-  $('#copy-question').addEventListener('click', () => {
-    const player = getPlayer();
-    const title = activeGame === 'challenge' ? '⚡ تحدي الحارة' : '؟ كرسي الاعتراف';
-    const text = title + (player ? ' — ' + player.name : '') + '\n' + currentQuestion + '\n— من لعبة الحارة';
-    shareText('لعبة الحارة', text, $('#copy-status'));
+function resetSessionData() {
+  players.forEach(p => {
+    p.score = 0;
+    p.penalties = 0;
   });
-
-  const playDialog = $('#play-dialog');
-  $('.close-dialog').addEventListener('click', () => {
-    stopTimer();
-    if (typeof playDialog.close === 'function') playDialog.close();
-    else playDialog.removeAttribute('open');
-  });
-  playDialog.addEventListener('click', (event) => {
-    if (event.target === playDialog) {
-      stopTimer();
-      if (typeof playDialog.close === 'function') playDialog.close();
-    }
-  });
-  playDialog.addEventListener('close', stopTimer);
-
-  // Session summary and sharing
-  $('#open-summary-btn').addEventListener('click', showSummary);
-  $('#close-summary-btn').addEventListener('click', () => $('#summary-dialog').close());
-  $('#summary-dialog').addEventListener('click', (event) => {
-    if (event.target === $('#summary-dialog')) $('#summary-dialog').close();
-  });
-  $('#share-summary-btn').addEventListener('click', () => {
-    const data = summaryData();
-    const text = [
-      '🏆 ملخص ليلة الحارة',
-      data.winnerLabel + ': ' + data.winnerName + ' (' + data.winnerScore + ')',
-      'صائد النقاط: ' + (data.top ? data.top.name + ' (' + data.top.score + ')' : '—'),
-      'ملك العقوبات: ' + (data.penaltyLeader ? data.penaltyLeader.name : '—'),
-      'الأدوار المنجزة: ' + state.completedCount
-    ].join('\n');
-    shareText('ملخص لعبة الحارة', text, $('#summary-copy-status'));
-  });
-  $('#new-session-from-summary').addEventListener('click', () => {
-    resetSession();
-    $('#summary-dialog').close();
-  });
-
-  // Initial UI state
-  $('#year').textContent = String(new Date().getFullYear());
-  renderBattle();
+  battleState.teamAScore = 0;
+  battleState.teamBScore = 0;
+  battleState.completedCount = 0;
+  battleState.logs = [];
+  roundNumber = 1;
+  saveToStorage(STORAGE_KEYS.players, players);
+  saveBattleState();
+  renderBattleUI();
   renderPlayers();
-  renderHero();
-  renderCustom();
-  renderLog();
-  updateTimer();
-})();
+  renderActivityLog();
+}
+
+resetScoresBtn.addEventListener('click', () => {
+  resetSessionData();
+  playTone(360, 0.1);
+});
+
+// Fortune Wheel
+const fortuneWheel = document.querySelector('#fortune-wheel');
+const spinWheelBtn = document.querySelector('#spin-wheel-btn');
+const wheelPlayerName = document.querySelector('#wheel-player-name');
+const wheelResult = document.querySelector('#wheel-result');
+const wheelOutcomes = [
+  { type: 'confession', text: 'كرسي الاعتراف! اسحب سؤالاً وجاوب بصراحة.' },
+  { type: 'points', points: 2, text: 'ضربة حظ! حصلت على نقطتين إضافيتين.' },
+  { type: 'challenge', text: 'تحدي الحارة! عليك تنفيذ تحدٍ.' },
+  { type: 'penalty', text: 'عقوبة الحارة! اسحب عقوبتك.' },
+  { type: 'points', points: 1, text: 'نقطة إضافية في رصيدك!' },
+  { type: 'confession', text: 'اعتراف جديد ينتظرك!' },
+  { type: 'challenge', text: 'استعد للتحدي!' },
+  { type: 'next', text: 'تبديل الدور! ينتقل اللعب للاعب آخر.' }
+];
+let wheelRotation = 0;
+let wheelBusy = false;
+function renderWheelPlayer() {
+  const active = getActivePlayer();
+  wheelPlayerName.textContent = active ? active.name : 'الشلة';
+}
+function applyWheelOutcome(outcome) {
+  const active = getActivePlayer();
+  wheelResult.textContent = outcome.text;
+  if (outcome.type === 'points') {
+    if (active) {
+      active.score += outcome.points;
+      if (battleState.mode === 'teams') {
+        if (active.team === 'B') battleState.teamBScore += outcome.points;
+        else battleState.teamAScore += outcome.points;
+        renderBattleUI();
+      }
+      saveToStorage(STORAGE_KEYS.players, players);
+      addActivityLog(`🎡 ${active.name} ربح ${outcome.points} نقطة من عجلة الحظ`);
+      renderPlayers();
+    } else {
+      wheelResult.textContent = 'أضف لاعباً أولاً حتى تُسجّل النقاط.';
+    }
+    playTone(820, 0.18);
+  } else if (outcome.type === 'confession' || outcome.type === 'challenge') {
+    addActivityLog(`🎡 العجلة اختارت ${outcome.type === 'challenge' ? 'تحدي الحارة' : 'كرسي الاعتراف'}`);
+    openGame(outcome.type);
+  } else if (outcome.type === 'penalty') {
+    const penalty = penalties[Math.floor(Math.random() * penalties.length)];
+    if (active) {
+      active.penalties = (active.penalties || 0) + 1;
+      saveToStorage(STORAGE_KEYS.players, players);
+      renderPlayers();
+      addActivityLog(`🎡 ${active.name} سحب عقوبة من عجلة الحظ`);
+    }
+    wheelResult.textContent = `🎲 عقوبتك: ${penalty}`;
+    playTone(340, 0.2, 'triangle');
+  } else if (outcome.type === 'next') {
+    if (players.length > 1) {
+      pickRandomTurn(false);
+      roundNumber += 1;
+      renderPlayers();
+      renderWheelPlayer();
+      addActivityLog('🎡 العجلة بدّلت الدور إلى لاعب آخر');
+    } else {
+      wheelResult.textContent = 'أضف لاعبين اثنين على الأقل لتبديل الدور.';
+    }
+    playTone(600, 0.12);
+  }
+  renderWheelPlayer();
+}
+spinWheelBtn.addEventListener('click', () => {
+  if (wheelBusy) return;
+  wheelBusy = true;
+  spinWheelBtn.disabled = true;
+  wheelResult.textContent = 'العجلة تدور...';
+  const index = Math.floor(Math.random() * wheelOutcomes.length);
+  const segment = 360 / wheelOutcomes.length;
+  const target = 360 * (5 + Math.floor(Math.random() * 3)) + (360 - (index * segment + segment / 2));
+  wheelRotation += target;
+  fortuneWheel.style.transform = `rotate(${wheelRotation}deg)`;
+  playTone(480, 0.08);
+  window.setTimeout(() => {
+    applyWheelOutcome(wheelOutcomes[index]);
+    wheelBusy = false;
+    spinWheelBtn.disabled = false;
+  }, 4200);
+});
+
+// Custom Questions Logic
+function updateQuestionCounts() {
+  const confTotal = getPool('confession').length;
+  const chalTotal = getPool('challenge').length;
+  confessionCountTag.textContent = `${confTotal} سؤال اعتراف`;
+  challengeCountTag.textContent = `${chalTotal} تحدي حماس`;
+}
+
+function renderCustomQuestions() {
+  const allCustom = [
+    ...(customQuestions.confession || []).map((text, idx) => ({ mode: 'confession', text, idx })),
+    ...(customQuestions.challenge || []).map((text, idx) => ({ mode: 'challenge', text, idx }))
+  ];
+
+  customTotalCountEl.textContent = allCustom.length;
+  clearCustomBtn.hidden = allCustom.length === 0;
+  updateQuestionCounts();
+  renderHeroCard();
+
+  if (allCustom.length === 0) {
+    customItemsList.innerHTML = `<li class="empty-custom">ما أضفت أسئلة خاصة بعد. اكتب أول سؤال من هنا!</li>`;
+    return;
+  }
+
+  customItemsList.innerHTML = allCustom.map(item => `
+    <li>
+      <div class="custom-item-meta">
+        <span class="custom-badge ${item.mode === 'challenge' ? 'is-challenge' : ''}">
+          ${item.mode === 'challenge' ? '⚡ تحدي' : '؟ اعتراف'}
+        </span>
+        <span class="custom-item-text" title="${escapeHtml(item.text)}">${escapeHtml(item.text)}</span>
+      </div>
+      <button class="remove-player-btn" type="button" data-mode="${item.mode}" data-idx="${item.idx}" aria-label="حذف السؤال">×</button>
+    </li>
+  `).join('');
+}
+
+customQuestionForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const mode = customCategorySelect.value;
+  const text = customTextInput.value.trim();
+  if (!text) return;
+
+  customQuestions[mode] = customQuestions[mode] || [];
+  customQuestions[mode].unshift(text);
+  saveToStorage(STORAGE_KEYS.customQuestions, customQuestions);
+
+  customTextInput.value = '';
+  renderCustomQuestions();
+  playTone(680, 0.1);
+});
+
+customItemsList.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-mode]');
+  if (!btn) return;
+  const { mode, idx } = btn.dataset;
+  customQuestions[mode].splice(Number(idx), 1);
+  saveToStorage(STORAGE_KEYS.customQuestions, customQuestions);
+  renderCustomQuestions();
+});
+
+clearCustomBtn.addEventListener('click', () => {
+  customQuestions = { confession: [], challenge: [] };
+  saveToStorage(STORAGE_KEYS.customQuestions, customQuestions);
+  renderCustomQuestions();
+});
+
+// Timer Logic
+function formatSeconds(sec) {
+  const mins = String(Math.floor(sec / 60)).padStart(2, '0');
+  const rem = String(sec % 60).padStart(2, '0');
+  return `${mins}:${rem}`;
+}
+
+function updateTimerUI() {
+  timerDisplay.textContent = formatSeconds(timerRemaining);
+  timerDisplay.classList.toggle('is-urgent', timerRemaining <= 5 && timerRemaining > 0);
+  const pct = timerDuration > 0 ? (timerRemaining / timerDuration) * 100 : 0;
+  timerFill.style.width = `${pct}%`;
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  timerToggleBtn.textContent = 'ابدأ المؤقت ▶';
+}
+
+function resetTimer(newDuration = timerDuration) {
+  stopTimer();
+  timerDuration = newDuration;
+  timerRemaining = newDuration;
+  updateTimerUI();
+}
+
+timerToggleBtn.addEventListener('click', () => {
+  if (timerInterval) {
+    stopTimer();
+    return;
+  }
+
+  if (timerRemaining <= 0) {
+    timerRemaining = timerDuration;
+  }
+
+  timerToggleBtn.textContent = 'إيقاف مؤقت ⏸';
+  playTone(600, 0.08);
+
+  timerInterval = setInterval(() => {
+    timerRemaining -= 1;
+    updateTimerUI();
+
+    if (timerRemaining <= 5 && timerRemaining > 0) {
+      playTone(500, 0.06);
+    }
+
+    if (timerRemaining <= 0) {
+      stopTimer();
+      timerDisplay.textContent = 'انتهى الوقت! ⏰';
+      playTone(320, 0.35, 'sawtooth');
+    }
+  }, 1000);
+});
+
+timerResetBtn.addEventListener('click', () => {
+  resetTimer(timerDuration);
+});
+
+presetBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    presetBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    resetTimer(Number(btn.dataset.seconds));
+  });
+});
+
+// Play Dialog Logic
+function setNewQuestion(forcedQuestion = null) {
+  const pool = getPool(activeGame);
+  if (forcedQuestion) {
+    currentQuestion = forcedQuestion;
+  } else {
+    let index = Math.floor(Math.random() * pool.length);
+    if (pool.length > 1 && index === previousQuestionIndex) {
+      index = (index + 1) % pool.length;
+    }
+    previousQuestionIndex = index;
+    currentQuestion = pool[index];
+  }
+
+  dialogTitle.textContent = currentQuestion;
+  copyStatus.textContent = '';
+  penaltyBox.hidden = true;
+  resetTimer(timerDuration);
+}
+
+function openGame(game, forcedQuestion = null) {
+  activeGame = game;
+  previousQuestionIndex = -1;
+
+  const isChallenge = game === 'challenge';
+  dialogEyebrow.textContent = isChallenge ? 'تحدي الحارة' : 'كرسي الاعتراف';
+  dialogIcon.textContent = isChallenge ? '⚡' : '؟';
+  dialogSubtitle.textContent = isChallenge ? 'نفّذ التحدي قبل ما يخلص الوقت!' : 'جاوب بصراحة… أو اسحب عقوبة!';
+  timerBox.hidden = !isChallenge;
+  if (isChallenge && typeof difficultySeconds !== 'undefined') {
+    resetTimer(difficultySeconds[difficulty] || 45);
+    presetBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.seconds) === timerDuration));
+  }
+
+  updateTurnUI();
+  setNewQuestion(forcedQuestion);
+
+  if (typeof playDialog.showModal === 'function') {
+    playDialog.showModal();
+  } else {
+    playDialog.setAttribute('open', '');
+  }
+  playTone(560, 0.09);
+}
+
+document.querySelectorAll('[data-game]').forEach(button => {
+  button.addEventListener('click', () => openGame(button.dataset.game));
+});
+
+document.querySelector('#next-question').addEventListener('click', () => {
+  setNewQuestion();
+  playTone(520, 0.07);
+});
+
+document.querySelector('#switch-turn-dialog').addEventListener('click', () => {
+  if (players.length === 0) {
+    copyStatus.textContent = 'أضف أسماء الشلة من قسم "شلة الليلة" أولاً!';
+    return;
+  }
+  pickRandomTurn(false);
+  roundNumber += 1;
+  updateTurnUI();
+  setNewQuestion();
+  playTone(640, 0.09);
+});
+
+document.querySelector('#complete-turn-btn').addEventListener('click', () => {
+  stopTimer();
+  const active = getActivePlayer();
+  const modeTag = activeGame === 'challenge' ? 'تحدي' : 'اعتراف';
+  battleState.completedCount += 1;
+
+  if (active) {
+    const earnedPoints = doubleNextCompletion ? 2 : 1;
+    doubleNextCompletion = false;
+    active.score += earnedPoints;
+    if (battleState.mode === 'teams') {
+      if (active.team === 'B') battleState.teamBScore += earnedPoints;
+      else battleState.teamAScore += earnedPoints;
+      renderBattleUI();
+    }
+    saveToStorage(STORAGE_KEYS.players, players);
+    addActivityLog(`✔ ${active.name} أنجز ${modeTag} (+${earnedPoints} نقطة)`);
+
+    pickRandomTurn(false);
+    roundNumber += 1;
+    renderPlayers();
+    copyStatus.textContent = `كفو يا ${active.name}! +1 نقطة، والدور انتقل لـ ${getActivePlayer()?.name || ''}.`;
+  } else {
+    addActivityLog(`✔ الشلة أنجزت ${modeTag} بنجاح`);
+    copyStatus.textContent = 'كفو! تم تنفيذ الجولة بنجاح 🎉';
+  }
+
+  saveBattleState();
+  playTone(820, 0.14);
+  setTimeout(() => {
+    if (playDialog.open) setNewQuestion();
+  }, 1100);
+});
+
+document.querySelector('#penalty-turn-btn').addEventListener('click', () => {
+  stopTimer();
+  const randomPenalty = penalties[Math.floor(Math.random() * penalties.length)];
+  if (shieldNextPenalty) { shieldNextPenalty = false; penaltyText.textContent = '🛡️ الحصانة فعّالة! تم تجاوز العقوبة.'; copyStatus.textContent = 'استخدمت بطاقة الحصانة.'; return; }
+  penaltyText.textContent = randomPenalty;
+  penaltyBox.hidden = false;
+
+  const active = getActivePlayer();
+  if (active) {
+    active.penalties = (active.penalties || 0) + 1;
+    saveToStorage(STORAGE_KEYS.players, players);
+    addActivityLog(`🎲 ${active.name} انسحب وسحب عقوبة`);
+  } else {
+    addActivityLog('🎲 تم سحب عقوبة في الجولة');
+  }
+
+  playTone(340, 0.18, 'triangle');
+});
+
+document.querySelector('.close-dialog').addEventListener('click', () => {
+  stopTimer();
+  playDialog.close();
+});
+
+playDialog.addEventListener('click', (event) => {
+  if (event.target === playDialog) {
+    stopTimer();
+    playDialog.close();
+  }
+});
+
+playDialog.addEventListener('close', stopTimer);
+
+document.querySelector('#copy-question').addEventListener('click', async () => {
+  const modeLabel = activeGame === 'challenge' ? '⚡ تحدي الحارة' : '؟ كرسي الاعتراف';
+  const active = getActivePlayer();
+  const shareText = `${modeLabel}${active ? ` (${active.name})` : ''}:
+"${currentQuestion}"
+— من لعبة الحارة`;
+
+  try {
+    if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
+      await navigator.share({ title: 'تحدي الحارة', text: shareText });
+      copyStatus.textContent = 'تمت المشاركة مع الشلة!';
+      return;
+    }
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(shareText);
+    copyStatus.textContent = 'تم نسخ السؤال جاهز للإرسال في قروب الشلة!';
+  } catch {
+    copyStatus.textContent = 'تعذر النسخ التلقائي. يمكنك تحديد السؤال ونسخه يدوياً.';
+  }
+});
+
+// End of Session Summary Dialog
+function buildSummaryData() {
+  const isTeams = battleState.mode === 'teams';
+  const sortedPlayers = [...players].sort((a, b) => b.score - a.score);
+  const topScorer = sortedPlayers[0] && sortedPlayers[0].score > 0 ? sortedPlayers[0] : null;
+  const mostPenalties = [...players]
+    .sort((a, b) => (b.penalties || 0) - (a.penalties || 0))[0];
+  const penaltyKing = mostPenalties && (mostPenalties.penalties || 0) > 0 ? mostPenalties : null;
+
+  let winnerLabel = 'متصدر الليلة';
+  let winnerName = topScorer ? topScorer.name : 'كل الشلة فايزة!';
+  let winnerScore = topScorer ? `${topScorer.score} نقطة` : 'جلسة وناسة';
+
+  if (isTeams) {
+    winnerLabel = 'الفريق الفائز';
+    if (battleState.teamAScore > battleState.teamBScore) {
+      winnerName = battleState.teamAName;
+      winnerScore = `${battleState.teamAScore} × ${battleState.teamBScore}`;
+    } else if (battleState.teamBScore > battleState.teamAScore) {
+      winnerName = battleState.teamBName;
+      winnerScore = `${battleState.teamBScore} × ${battleState.teamAScore}`;
+    } else {
+      winnerName = 'تعادل حماس بين الفريقين!';
+      winnerScore = `${battleState.teamAScore} × ${battleState.teamBScore}`;
+    }
+  }
+
+  return {
+    isTeams,
+    sortedPlayers,
+    topScorer,
+    penaltyKing,
+    winnerLabel,
+    winnerName,
+    winnerScore
+  };
+}
+
+openSummaryBtn.addEventListener('click', () => {
+  saveMatchResult();
+  const data = buildSummaryData();
+  summaryCopyStatus.textContent = '';
+
+  summaryWinnerLabel.textContent = data.winnerLabel;
+  summaryWinnerName.textContent = data.winnerName;
+  summaryWinnerScore.textContent = data.winnerScore;
+
+  statTopPlayer.textContent = data.topScorer ? `${data.topScorer.name} (${data.topScorer.score})` : 'لا يوجد بعد';
+  statTopPenalties.textContent = data.penaltyKing ? `${data.penaltyKing.name} (${data.penaltyKing.penalties})` : 'ولا عقوبة!';
+  statCompletedCount.textContent = battleState.completedCount;
+  statRoundsCount.textContent = roundNumber;
+
+  if (data.sortedPlayers.length > 0) {
+    summaryStandings.hidden = false;
+    summaryStandings.innerHTML = data.sortedPlayers
+      .map((p, i) => `
+        <div class="standing-row">
+          <span>${i + 1}. ${escapeHtml(p.name)} ${data.isTeams ? `(${escapeHtml(getTeamLabel(p.team))})` : ''}</span>
+          <strong>${p.score} نقطة</strong>
+        </div>
+      `)
+      .join('');
+  } else {
+    summaryStandings.hidden = true;
+  }
+
+  if (typeof summaryDialog.showModal === 'function') {
+    summaryDialog.showModal();
+  } else {
+    summaryDialog.setAttribute('open', '');
+  }
+  playTone(760, 0.14);
+});
+
+closeSummaryBtn.addEventListener('click', () => summaryDialog.close());
+summaryDialog.addEventListener('click', (e) => {
+  if (e.target === summaryDialog) summaryDialog.close();
+});
+
+shareSummaryBtn.addEventListener('click', async () => {
+  const data = buildSummaryData();
+  const lines = [
+    '🏆 ملخص ليلة تحدي الحارة:',
+    `• ${data.winnerLabel}: ${data.winnerName} (${data.winnerScore})`,
+    `• صائد النقاط: ${data.topScorer ? `${data.topScorer.name} (${data.topScorer.score} نقطة)` : '—'}`,
+    `• ملك العقوبات: ${data.penaltyKing ? `${data.penaltyKing.name} (${data.penaltyKing.penalties} عقوبات)` : 'لا يوجد'}`,
+    `• إجمالي التحديات والاعترافات المنجزة: ${battleState.completedCount}`,
+    '— من لعبة الحارة ✨'
+  ];
+  const text = lines.join('\n');
+
+  try {
+    if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
+      await navigator.share({ title: 'ملخص تحدي الحارة', text });
+      summaryCopyStatus.textContent = 'تمت مشاركة الملخص!';
+      return;
+    }
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(text);
+    summaryCopyStatus.textContent = 'تم نسخ ملخص الليلة جاهز للإرسال في قروب الشلة!';
+  } catch {
+    summaryCopyStatus.textContent = 'تعذر النسخ التلقائي.';
+  }
+});
+
+newSessionFromSummaryBtn.addEventListener('click', () => {
+  resetSessionData();
+  summaryDialog.close();
+  playTone(460, 0.1);
+});
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+
+
+// Surprise deck, difficulty, leaderboard, achievements and persistent match history
+const HISTORY_KEY = 'hara_match_history_v1';
+let matchHistory = loadFromStorage(HISTORY_KEY, []);
+let difficulty = loadFromStorage('hara_difficulty_v1', 'easy');
+const difficultySeconds = { easy: 45, normal: 30, hard: 15 };
+const surpriseDeck = [
+  {title:'ضاعفها! ⚡',desc:'إذا أنجزت التحدي بنجاح تحصل على نقطتين بدلاً من نقطة.',type:'double'},
+  {title:'هدية الحارة 🎁',desc:'أضف نقطتين إلى رصيد اللاعب الحالي.',type:'points',points:2},
+  {title:'بدّل مكانك 🔄',desc:'اختر لاعباً آخر ليأخذ دورك الآن.',type:'switch'},
+  {title:'تحدي خاطف ⏱️',desc:'نفّذ تحدياً خلال 10 ثوانٍ فقط!',type:'quick'},
+  {title:'حصانة 🛡️',desc:'تجاوز العقوبة القادمة دون تسجيلها عليك.',type:'shield'},
+  {title:'اسحب عقوبة 🎲',desc:'اسحب عقوبة عشوائية ونفّذها بروح رياضية.',type:'penalty'},
+  {title:'سرقة نقطة 🃏',desc:'خذ نقطة من لاعب تختاره (إن وجد لاعب آخر).',type:'steal'},
+  {title:'فرصة ثانية ✨',desc:'اسحب سؤالاً أو تحدياً جديداً فوراً.',type:'reroll'}
+];
+let doubleNextCompletion = false;
+let shieldNextPenalty = false;
+const surpriseCardEl = document.querySelector('#surprise-card');
+const surpriseTitleEl = document.querySelector('#surprise-title');
+const surpriseDescEl = document.querySelector('#surprise-description');
+function renderExtras(){
+  document.querySelectorAll('.difficulty-btn').forEach(b=>b.classList.toggle('active',b.dataset.difficulty===difficulty));
+  const ranked=[...players].sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'ar'));
+  document.querySelector('#leaderboard-list').innerHTML=ranked.length?ranked.map((p,i)=>`<li><strong>${['🥇','🥈','🥉'][i]||'⭐'} ${escapeHtml(p.name)}</strong> — ${p.score} نقطة</li>`).join(''):'<li>أضف لاعبين لعرض الترتيب</li>';
+  const achievements=[
+    ['🌱 بداية المشوار',players.some(p=>p.score>0)||battleState.completedCount>0],
+    ['🔥 أول خمس نقاط',players.some(p=>p.score>=5)],
+    ['👑 ملك النقاط',players.some(p=>p.score>=10)],
+    ['⚡ بطل التحديات',battleState.completedCount>=5],
+    ['🎲 واجه العقوبة',players.some(p=>(p.penalties||0)>0)],
+    ['🤝 روح الفريق',battleState.mode==='teams'&&players.length>=2]
+  ];
+  document.querySelector('#achievement-list').innerHTML=achievements.map(([label,earned])=>`<span class="achievement-badge ${earned?'':'locked'}">${label}${earned?' ✓':' 🔒'}</span>`).join('');
+  document.querySelector('#match-history-list').innerHTML=matchHistory.length?matchHistory.slice(0,8).map(h=>`<li><strong>${escapeHtml(h.winner)}</strong> — ${escapeHtml(h.date)} <small>(${h.score})</small></li>`).join(''):'<li>نتائج جلساتك المحفوظة ستظهر هنا.</li>';
+}
+document.querySelectorAll('.difficulty-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  difficulty=btn.dataset.difficulty;saveToStorage('hara_difficulty_v1',difficulty);
+  const seconds=difficultySeconds[difficulty];resetTimer(seconds);
+  presetBtns.forEach(b=>b.classList.toggle('active',Number(b.dataset.seconds)===seconds));
+  renderExtras();playTone(620,.08);
+}));
+document.querySelector('#draw-surprise-btn').addEventListener('click',()=>{
+  const card=surpriseDeck[Math.floor(Math.random()*surpriseDeck.length)];
+  surpriseCardEl.classList.add('is-revealed');surpriseTitleEl.textContent=card.title;surpriseDescEl.textContent=card.desc;
+  const active=getActivePlayer();
+  if(card.type==='double') doubleNextCompletion=true;
+  if(card.type==='shield') shieldNextPenalty=true;
+  if(card.type==='points'&&active){active.score+=card.points;if(battleState.mode==='teams'){if(active.team==='B')battleState.teamBScore+=card.points;else battleState.teamAScore+=card.points;renderBattleUI();}saveToStorage(STORAGE_KEYS.players,players);renderPlayers();}
+  if(card.type==='switch'&&players.length>1){pickRandomTurn(false);roundNumber++;renderPlayers();}
+  if(card.type==='quick'){resetTimer(10);if(!playDialog.open)openGame('challenge');}
+  if(card.type==='penalty'&&active){active.penalties=(active.penalties||0)+1;saveToStorage(STORAGE_KEYS.players,players);renderPlayers();surpriseDescEl.textContent+=' العقوبة: '+penalties[Math.floor(Math.random()*penalties.length)];}
+  if(card.type==='steal'&&active){const other=players.find(p=>p.id!==active.id&&p.score>0);if(other){other.score--;active.score++;saveToStorage(STORAGE_KEYS.players,players);renderPlayers();surpriseDescEl.textContent=`أخذت نقطة من ${other.name}!`;}else surpriseDescEl.textContent='لا يوجد لاعب آخر لديه نقاط قابلة للسرقة.';}
+  if(card.type==='reroll'&&!playDialog.open)openGame(Math.random()<.5?'confession':'challenge');
+  addActivityLog(`🃏 بطاقة مفاجأة: ${card.title}`);renderExtras();playTone(760,.15);
+});
+document.querySelector('#clear-history-btn').addEventListener('click',()=>{matchHistory=[];saveToStorage(HISTORY_KEY,matchHistory);renderExtras();});
+function saveMatchResult(){
+  if(!players.length)return;
+  const ranked=[...players].sort((a,b)=>b.score-a.score);
+  const winner=battleState.mode==='teams'?(battleState.teamAScore===battleState.teamBScore?'تعادل الفريقين':battleState.teamAScore>battleState.teamBScore?battleState.teamAName:battleState.teamBName):(ranked[0]?.name||'—');
+  matchHistory.unshift({winner,date:new Date().toLocaleDateString('ar-YE'),score:battleState.mode==='teams'?`${battleState.teamAScore} - ${battleState.teamBScore}`:`${ranked[0]?.score||0} نقطة`});
+  matchHistory=matchHistory.slice(0,20);saveToStorage(HISTORY_KEY,matchHistory);renderExtras();
+}
+
+// Initial Render
+const yearEl = document.querySelector('#year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+updateSoundUI();
+if (typeof difficultySeconds !== 'undefined') resetTimer(difficultySeconds[difficulty] || 45);
+updateQuestionCounts();
+renderBattleUI();
+renderHeroCard();
+renderPlayers();
+renderCustomQuestions();
+renderActivityLog();
+renderExtras();
+

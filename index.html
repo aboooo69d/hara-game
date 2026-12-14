@@ -7,6 +7,7 @@
   <meta name="description" content="تحدي الحارة وكرسي الاعتراف — تحديات وأسئلة ومؤقت وإدارة الشلة والفرق وملخص الليلة في مكان واحد.">
   <title>الحارة | التحدي يبدأ من هنا</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -183,6 +184,56 @@
           </div>
           <ul class="activity-list" id="activity-list"></ul>
         </div>
+      </div>
+    </section>
+
+    <!-- Wheel of Fortune -->
+    <section class="wheel-section container" id="wheel" aria-labelledby="wheel-title">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">خلّ الحظ يقرر</div>
+          <h2 id="wheel-title">عجلة <span>الحظ</span></h2>
+        </div>
+        <p>لفّ العجلة وخليها تختار مفاجأة الجولة.</p>
+      </div>
+      <div class="wheel-panel">
+        <div class="wheel-wrap">
+          <span class="wheel-pointer" aria-hidden="true">▼</span>
+          <div class="fortune-wheel" id="fortune-wheel" role="img" aria-label="عجلة الحظ بثمانية أقسام">
+            <span class="wheel-label label-1">اعتراف</span><span class="wheel-label label-2">+2 نقاط</span>
+            <span class="wheel-label label-3">تحدي</span><span class="wheel-label label-4">عقوبة</span>
+            <span class="wheel-label label-5">+1 نقطة</span><span class="wheel-label label-6">اعتراف</span>
+            <span class="wheel-label label-7">تحدي</span><span class="wheel-label label-8">بدّل الدور</span>
+          </div>
+          <div class="wheel-hub">الحارة</div>
+        </div>
+        <div class="wheel-info">
+          <span class="wheel-kicker">الدور على</span>
+          <strong id="wheel-player-name">—</strong>
+          <p id="wheel-result" role="status" aria-live="polite">اضغط لفّ العجلة واكتشف نصيبك!</p>
+          <button class="btn btn-primary" id="spin-wheel-btn" type="button">🎡 لفّ العجلة</button>
+          <small>النتيجة عشوائية، والنقاط تُضاف تلقائياً للاعب الحالي.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Surprise Cards, Difficulty, Rankings & Achievements -->
+    <section class="extras-section container" id="extras" aria-label="مزايا الحارة الإضافية">
+      <div class="section-heading"><div><div class="section-kicker">قلبناها مفاجآت</div><h2>بطاقات <span>المفاجآت</span></h2></div><p>اسحب بطاقة وخلي الجولة تنقلب على غير توقع!</p></div>
+      <div class="surprise-panel">
+        <div class="surprise-card" id="surprise-card"><span>🎴</span><strong id="surprise-title">بطاقة مخفية</strong><p id="surprise-description">اضغط اسحب بطاقة واكتشف مهمتك.</p></div>
+        <button class="btn btn-primary" id="draw-surprise-btn" type="button">🃏 اسحب بطاقة</button>
+      </div>
+      <div class="section-heading extras-subhead"><div><div class="section-kicker">اضبط جو الجولة</div><h2>مستوى <span>الصعوبة</span></h2></div><p>يتغير وقت التحدي تلقائياً حسب اختيارك.</p></div>
+      <div class="difficulty-row" role="group" aria-label="مستوى الصعوبة">
+        <button type="button" class="difficulty-btn active" data-difficulty="easy">🟢 سهل · 45 ثانية</button>
+        <button type="button" class="difficulty-btn" data-difficulty="normal">🟡 متوسط · 30 ثانية</button>
+        <button type="button" class="difficulty-btn" data-difficulty="hard">🔴 صعب · 15 ثانية</button>
+      </div>
+      <div class="extras-grid">
+        <article class="extras-box"><h3>🏆 لوحة المتصدرين</h3><ol id="leaderboard-list"><li>أضف لاعبين لعرض الترتيب</li></ol></article>
+        <article class="extras-box"><h3>🎖️ الإنجازات والأوسمة</h3><div id="achievement-list" class="achievement-list"><span>ابدأ اللعب لتحصل على أوسمتك!</span></div></article>
+        <article class="extras-box history-box"><h3>📜 سجل المباريات</h3><ul id="match-history-list"><li>نتائج جلساتك المحفوظة ستظهر هنا.</li></ul><button type="button" class="btn btn-ghost btn-small" id="clear-history-btn">مسح السجل</button></article>
       </div>
     </section>
 
@@ -422,3 +473,4 @@
   </dialog>
 </body>
 </html>
+
