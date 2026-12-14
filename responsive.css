@@ -574,7 +574,6 @@ dialog {
   :root { --page-gutter: 12px; }
   .header-controls { gap: 3px; }
   .header-controls > *, .header-controls .btn, .header-cta, .sound-toggle { padding-inline: 5px; font-size: 9px; }
-  .hero-actions { grid-template-columns: minmax(0, 1fr); }
   .squad-actions, .add-player-form { grid-template-columns: minmax(0, 1fr); }
   .squad-actions .btn, .add-player-form .btn { width: 100%; }
   .timer-controls, .outcome-actions, .dialog-actions { grid-template-columns: minmax(0, 1fr); }
