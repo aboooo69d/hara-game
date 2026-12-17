@@ -362,7 +362,6 @@
           : '';
         return '<article class="player-card' + (isActive ? ' is-active' : '') + '" data-player-id="' + escapeHTML(player.id) + '">' +
           '<div class="player-top"><div class="player-info">' +
-          '<span class="player-avatar">' + escapeHTML(player.name.slice(0, 1)) + '</span>' +
           '<span class="player-name" title="' + escapeHTML(player.name) + '">' + escapeHTML(player.name) +
           (isLeader ? ' <span class="leader-crown">👑</span>' : '') + '</span></div>' +
           '<button class="remove-player-btn" type="button" data-action="remove" aria-label="حذف ' + escapeHTML(player.name) + '">×</button></div>' +
