@@ -431,32 +431,25 @@ dialog#wheel-dialog::backdrop { background: #07040cdd; backdrop-filter: blur(6px
 }
 
 
-/* Branded scrollbars */
-:root {
-  scrollbar-color: #8652bd #120d1b;
-  scrollbar-width: thin;
-}
-* {
+/* Hara-themed scrollbar on the SPA's active route scroller only */
+main#app-main > section[data-route-screen] {
   scrollbar-width: thin;
   scrollbar-color: #8652bd #120d1b;
 }
-*::-webkit-scrollbar {
+main#app-main > section[data-route-screen]::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
-*::-webkit-scrollbar-track {
+main#app-main > section[data-route-screen]::-webkit-scrollbar-track {
   background: #120d1b;
   border-radius: 999px;
 }
-*::-webkit-scrollbar-thumb {
+main#app-main > section[data-route-screen]::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #c18aff 0%, #8652bd 55%, #5d347f 100%);
   border: 2px solid #120d1b;
   border-radius: 999px;
 }
-*::-webkit-scrollbar-thumb:hover {
+main#app-main > section[data-route-screen]::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #d4aaff 0%, #a66bff 55%, #7445a5 100%);
-}
-*::-webkit-scrollbar-corner {
-  background: #120d1b;
 }
 
