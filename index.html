@@ -19,10 +19,10 @@
       <span>الحــارة<span class="brand-dot">.</span></span>
     </a>
     <nav class="desktop-nav" aria-label="التنقل الرئيسي">
-      <a href="#squad">الشلة والفرق</a>
-      <a href="#games">الألعاب</a>
-      <a href="#custom">أضف سؤالك</a>
-      <a href="#how">كيف تلعب؟</a>
+      <a href="#squad" data-route="squad">الشلة والفرق</a>
+      <a href="#games" data-route="games">الألعاب</a>
+      <a href="#custom" data-route="custom">أضف سؤالك</a>
+      <a href="#how" data-route="how">كيف تلعب؟</a>
     </nav>
     <div class="header-controls">
       <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" title="تفعيل أو كتم المؤثرات الصوتية">
@@ -36,7 +36,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="app-main">
     <!-- Hero Section -->
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
@@ -109,6 +109,7 @@
           </div>
 
           <div class="squad-actions">
+            <button class="btn btn-primary" id="open-wheel-btn" type="button">🎡 عجلة الدور</button>
             <button class="btn btn-ghost" id="pick-random-player" type="button">
               <span aria-hidden="true">🎲</span> اختَر دور عشوائي
             </button>
@@ -212,6 +213,21 @@
           <div class="game-decoration" aria-hidden="true">؟</div>
         </article>
 
+        <article class="game-card">
+          <div class="game-card-head"><span class="game-icon">🏟</span><span class="game-tag" id="roast-count-tag">25 سؤال</span></div>
+          <div><h3>أسئلة الملعب البضان</h3><p>أسئلة ساخرة وتحديات كلامية بين أصحاب الحارة.</p></div>
+          <button class="game-link" type="button" data-game="roast">ادخل الملعب <span aria-hidden="true">↖</span></button>
+        </article>
+        <article class="game-card">
+          <div class="game-card-head"><span class="game-icon">👥</span><span class="game-tag" id="friendship-count-tag">أسئلة الشلة</span></div>
+          <div><h3>أسئلة الشلة والأصدقاء</h3><p>اعترافات ومواقف وأسئلة تكشف أسرار المجموعة.</p></div>
+          <button class="game-link" type="button" data-game="friendship">ابدأ الأسئلة <span aria-hidden="true">↖</span></button>
+        </article>
+        <article class="game-card">
+          <div class="game-card-head"><span class="game-icon">♥</span><span class="game-tag" id="love-count-tag">أسئلة الحب</span></div>
+          <div><h3>أسئلة الحب والعلاقات</h3><p>أسئلة جريئة عن المشاعر والعلاقات والأسرار.</p></div>
+          <button class="game-link" type="button" data-game="love">افتح التصنيف <span aria-hidden="true">↖</span></button>
+        </article>
         <article class="game-card challenge">
           <div class="game-card-head">
             <span class="game-icon">⚡</span>
@@ -347,7 +363,7 @@
 
       <!-- Penalty Card -->
       <div class="penalty-box" id="penalty-box" hidden>
-        <strong>🎲 عقوبة الانسحاب:</strong>
+        <strong>🎲 عقوبة الانسحاب <span id="penalty-category"></span>:</strong>
         <p id="penalty-text"></p>
       </div>
 
@@ -369,6 +385,17 @@
       </div>
 
       <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog id="wheel-dialog" aria-labelledby="wheel-title">
+    <div class="dialog-inner wheel-dialog-inner">
+      <button class="close-dialog" id="close-wheel-btn" type="button" aria-label="إغلاق">×</button>
+      <span class="dialog-eyebrow">🎡 اختيار عشوائي عادل</span>
+      <h2 id="wheel-title">مين عليه الدور؟</h2>
+      <p id="wheel-status" role="status" aria-live="polite">كل لاعب يطلع مرة قبل ما تبدأ دورة جديدة.</p>
+      <div class="wheel-stage"><span class="wheel-pointer" aria-hidden="true">▼</span><canvas id="player-wheel" aria-label="عجلة اختيار اللاعبين"></canvas></div>
+      <button class="btn btn-primary wheel-spin-btn" id="spin-wheel-btn" type="button">لف العجلة 🎡</button>
     </div>
   </dialog>
 

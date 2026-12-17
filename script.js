@@ -35,14 +35,121 @@
     ]
   };
 
-  const penalties = [
-    'اشرب كوب ماء كامل دفعة واحدة!',
-    'خلّ اللي على يمينك يختار لك صورة رمزية أو حالة لمدة ساعة.',
-    'صفّق بحماس وامدح نفسك لمدة 15 ثانية.',
-    'اجلس بدون ما تلمس جوالك لمدة 10 دقائق كاملة.',
-    'اعترف بأكثر شيء تخاف منه بصراحة.',
-    'سوي 10 تمارين ضغط أو قفز في مكانك!'
-  ];
+
+    roast: [
+      'من أكثر واحد يزني في الملعب؟','من أكبر واحد خشمه؟','من أكبر واحد طيزه؟',
+      'من أكثر واحد ريحته تفوح من بعيد؟','من أكثر واحد شكله يحتاج تحديث؟','من أكثر واحد وجهه يجيب الهم؟',
+      'من أكثر واحد كرشه سابقه؟','من أكثر واحد شعره كأنه عش غراب؟','من أكثر واحد لو شافه الحلاق استقال؟',
+      'من أكثر واحد صوته مثل البوري؟','من أكثر واحد يمشي كأنه بطريق؟','من أكثر واحد يحتاج مراية تعتذر له؟',
+      'من أكثر واحد ينام ويشخر كأنه مولد؟','من أكثر واحد لو دخل مطعم خافوا منه؟','من أكثر واحد وجهه ما يعرف الابتسامة؟',
+      'من أكثر واحد يضحك بدون سبب؟','من أكثر واحد لو ركض يطلب إسعاف؟','من أكثر واحد ملابسه أكبر منه؟',
+      'من أكثر واحد لو حلق شعره اختفى؟','من أكثر واحد شكله طالع من كرتون؟',
+      'من أكثر واحد ممكن ينطرد من الملعب بسبب شكله؟','من أكثر واحد لو تزوجوا أصحابه ما يعزموه؟',
+      'من أكثر واحد لو انقطع النت مات؟','من أكثر واحد يصلح يكون مهرج الشلة؟','من أكثر واحد لو تكلم ندمنا أننا سألناه؟'
+    ],
+    friendship: [
+      'من أكثر شخص هنا ثقيل دم؟','من الموجودين يحتاج يراجع ثقته بنفسه؟','من أكثر شخص يتصنع الشخصية؟',
+      'لو اضطررت تطرد لاعباً من الحارة، من تختار؟','من أكثر شخص هنا يحب نفسه بزيادة؟',
+      'من الموجودين مستحيل تأتمنه على سر؟','من أكثر شخص يعطي نصائح وهو حياته ملخبطة؟',
+      'من الشخص الذي لا تريد أن تكون مكانه أبداً؟','من أكثر شخص موجود لا تستطيع تحمل تصرفاته؟',
+      'ما أغبى شيء فعلته لإثارة إعجاب شخص؟','هل سبق وكذبت على صديقك المقرب؟ ولماذا؟',
+      'من آخر شخص فتشت حسابه أكثر من مرة؟','ما أكبر سر سخيف تخفيه عن أصحابك؟',
+      'من الشخص الذي تتمنى ألا يجلس بجانبك الآن؟','ما أكثر رسالة ندمت أنك أرسلتها؟',
+      'ما الاعتراف الذي لو قلته الآن ستتغير نظرة الشلة لك؟','هل سبق وخذلت أعز صاحب لك؟',
+      'من الشخص الذي تتمنى يعتذر لك؟','لو رجع بك الزمن، من الشخص الذي لن تدخله حياتك؟',
+      'ما الشيء الذي فعلته ولا تستطيع الاعتراف به بسهولة؟','هل سبق وكذبت على الشلة كلها في موضوع واحد؟',
+      'من الموجودين تعرف عنه شيئاً لو قلته ستقوم مشكلة؟','ما السؤال الذي تتمنى ألا يسألك أحد إياه الليلة؟',
+      'لو أعطوك فرصة تقرأ محادثات شخص واحد هنا، من تختار؟'
+    ],
+    love: [
+      'لو لازم تكشف اسم شخص تحبه سراً، من هو؟','هل سبق وخنت شخصاً كان يثق فيك؟',
+      'هل سبق ودخلت علاقة مع شخص وأنت تحب شخصاً آخر؟','ما السر الذي لو عرفه أهلك بتكون مصيبة؟',
+      'هل سبق وتمنيت الانفصال بين اثنين تعرفهم؟','هل سبق وأرسلت كلاماً جنسياً لشخص ثم ندمت؟',
+      'هل سبق وكذبت بشأن عدد علاقاتك؟','هل عندك حساب سري ما يعرفه أحد؟',
+      'هل سبق واستغليت مشاعر شخص لمصلحتك؟','ما أكثر شيء تخاف ينكشف في هاتفك؟',
+      'هل سبق حبيت شخصاً وما اعترفت له؟','هل سبق رجعت لشخص بعد ما قلت مستحيل أرجع له؟',
+      'هل عندك شخص تتمنى يرسل لك الآن؟','هل سبق غرت من صديقك بسبب شخص؟',
+      'هل سبق أعطيت شخصاً أملاً وأنت لا تريده؟','هل ما زلت تفكر في شخص من الماضي؟',
+      'هل سبق رفضت شخصاً ثم ندمت؟'
+    ],
+  const punishmentCategories = {
+    funny: { label: 'إحراج وضحك', items: [
+      'قلّد صوت دجاجة تحاول إقناع الجميع أنها أسد لمدة 30 ثانية.',
+      'اضحك لمدة 30 ثانية دون سبب، وحاول إقناع الآخرين أن ضحكتك طبيعية.',
+      'غنِّ أغنية حب لشبشب وكأنه حب حياتك.',
+      'تحدث لمدة دقيقتين بصوت طفل عمره 5 سنوات.',
+      'مثّل أنك مذيع أخبار وأعلن عن اختفاء آخر حبة بطاطس في الحارة.',
+      'قلّد صوت خمس حيوانات وعلى الآخرين تخمينها.',
+      'قل لكل لاعب في المجموعة صفة غريبة تميّزه.',
+      'اعترف بأكثر موقف محرج حصل لك أمام الآخرين.',
+      'امشِ كأنك عارض أزياء في مهرجان عالمي.',
+      'قدّم نشرة جوية عن الطقس داخل الغرفة.',
+      'قلّد شخصية شرير في فيلم كرتون لمدة دقيقة.',
+      'ألقِ خطاب اعتذار رسمي للحارة لأنك خسرت.',
+      'اضحك ضحكة شريرة لمدة 20 ثانية دون توقف.',
+      'صفّق بحماس وامدح نفسك لمدة 15 ثانية.',
+      'قل نكتة وحاول تضحّك ثلاثة من الموجودين خلال 30 ثانية.',
+      'يقلّد صوت دجاجة لمدة دقيقة كاملة.','يغني أغنية أطفال وكأنه في حفل زفاف.','يقلّد مشية واحد من الموجودين.','يمثل أنه انطرد من الحارة بسبب غبائه.','يقلّد صوت ديك لمدة 30 ثانية وكأنه يصحّي الحارة.','يغني أغنية حزينة وكأن قلبه مكسور.','اعمل مقابلة صحفية مع نفسك بعد خسارتك.','حاول إقناع الجميع أنك دجاجة وليست إنساناً.','يعمل مؤتمر صحفي ويشرح لماذا هو أفشل لاعب.','يحكي أكثر موقف محرج صار له بدون كذب.','يمثل أنه يبكي ويترجى المجموعة تسامحه.','يسوي مشهد زواج من مخدة ويطلب موافقة الحضور.','يعمل إعلان زواج لنفسه أمام الجميع.','يخترع أغنية عن خسارته ويغنيها.','يعمل محاكمة لنفسه ويكون هو المتهم والمحامي والقاضي.','يعلن اعتزاله اللعبة بخطاب درامي مدته دقيقتان.','يقلّد قرداً لمدة دقيقة كاملة.','يمثل مشهد انهيار عصبي بسبب ضياع حبة بطاطس.','يغني أغنية حزينة وكأنه فقد أعز أصدقائه.'
+    ] },
+    daring: { label: 'جرأة وتحدي', items: [
+      'دع المجموعة تختار لك لقباً والتزم به حتى نهاية اللعبة.',
+      'تحدث باللهجة المصرية لمدة 3 جولات.',
+      'امدح كل شخص في المجموعة بطريقة مبالغ فيها.',
+      'حاول إقناع المجموعة أنك تستطيع قراءة الأفكار.',
+      'تحدث بلهجة مختلفة يختارها اللاعبون لمدة جولتين.',
+      'امدح الشخص الموجود على يمينك لمدة 30 ثانية دون تكرار أي صفة.',
+      'حاول إقناع الجميع أنك أشهر شخص في العالم لمدة دقيقة.',
+      'قف على قدم واحدة وألقِ خطاباً سياسياً لمدة 45 ثانية.',
+      'ألقِ خطاباً انتخابياً لإقناع الجميع بانتخابك ملكاً للحارة، مع وعود مستحيلة.',
+      'ألقِ خطاباً مؤثراً عن سبب استحقاقك للرحمة.',
+      'اعترف بأكثر شيء تخاف منه بصراحة.',
+      'اجلس بدون ما تلمس جوالك لمدة 10 دقائق كاملة.',
+      'خلي الباقين يسمّوه «يا مولاي» لمدة جولتين.','اتصل بصاحبك وقل له: عندي اعتراف خطير... أنا غبي.','خلي المجموعة تختار لك صورة بروفايل مضحكة لمدة يوم.','اعترف بأكثر موقف محرج حصل لك.','ألقِ قصيدة حب لكرسي أو جدار.','قف وألقِ نشيداً وطنياً من تأليفك للحارة.','اعمل اعترافاً رسمياً: أنا أكثر واحد فاشل في الحارة.','خلي المجموعة تختار لك اسم دلع لمدة أسبوع.','غنِّ لشخص تختاره المجموعة وكأنك واقع في حبه.','لمدة 5 دقائق ممنوع تقول اسمك الحقيقي، ورد بلقبك الجديد.','يختار الجمهور شخصية غريبة ويلتزم بتمثيلها 10 دقائق.','يقلّد طريقة كلام كل لاعب ويكشف عيوبه المضحكة.','يختار لاعباً ويقول له 3 أشياء محرجة عنه، بدون تجريح حقيقي.','يتكلم بصوت مذيع أخبار لمدة 3 جولات.','يعمل 20 سكوات مع العد بصوت مغنٍ.'
+    ] },
+    creative: { label: 'إبداع وغرابة', items: [
+      'تحدث لمدة دقيقتين دون استخدام حرف الميم.',
+      'مثّل أنك روبوت فقد السيطرة على نفسه.',
+      'مثّل مشهد موت درامي بسبب سقوط قطعة خبز.',
+      'مثّل أنك فزت بكأس العالم أمام جمهور خيالي.',
+      'مثّل مشهد مطاردة وأنت تهرب من بعوضة عملاقة.',
+      'اخترع أغنية راب عن الشخص الذي اختار لك العقوبة.',
+      'مثّل أنك بائع متجول وحاول بيع قلم للمجموعة بسعر مليون دولار.',
+      'قلّد جميع اللاعبين واحداً تلو الآخر، وعلى كل شخص تخمين نفسه.',
+      'حاول إقناع المجموعة بتقليد صوت حيوان تختاره، دون أن تخبرهم ما هو.',
+      'تحدث لمدة دقيقة وكأنك تقدم محاضرة علمية عن فوائد البطاطس في بناء الحضارة.',
+      'اخترع حركة سرية واجعل الجميع يتعلمونها خلال 30 ثانية.',
+      'اذكر 10 أسماء حيوانات خلال 15 ثانية، دون تكرار.',
+      'مثّل أنك تجري مكالمة هاتفية مع كائن فضائي يطلب منك إنقاذ الأرض.',
+      'تحدث لمدة دقيقة وكأنك ملك يصدر قوانين غريبة للحارة.',
+      'نفّذ رقصة انتصار بعد خسارتك وكأنك فزت بالبطولة.',
+      'ألقِ قصيدة ارتجالية عن خسارتك.',
+      'اخترع أغنية عن الشخص الموجود على يمينك.',
+      'اشرح طريقة صنع الشاي وكأنك عالم فيزياء.',
+      'مثّل أنك محقق عبقري تحاول حل لغز اختفاء فردة شبشب.',
+      'اجعل المجموعة تختار لك ثلاث كلمات عشوائية، ثم ألّف قصة مضحكة تتضمن الكلمات الثلاث خلال دقيقة.',
+      'حاول إقناع الجميع أن الماء أصبح أغلى من الذهب، مستخدماً حججاً مضحكة.',
+      'اخترع رقصة جديدة وأجبر الجميع على تقليدها.',
+      'قدّم مسرحية مدتها دقيقة ونصف، تؤدي فيها ثلاثة أدوار مختلفة.',
+      'مثّل مشهد بكاء بسبب ضياع حبة بطاطس.','مثّل أنك لاعب كرة سجل هدفاً في نهائي كأس العالم.','بع شبشباً وكأنه أغلى منتج في العالم.','مثّل مشهد موت درامي بسبب عدم وجود إنترنت.','اخترع أغنية راب تسخر فيها من خسارتك.','مثّل أنك تتقدم لخطبة شخص من المجموعة (تمثيل فقط).','مثّل مشهد مطاردة خيالي وأنت تهرب من بعوضة.','يخترع أغنية عن خسارته ويغنيها.'
+    ] },
+    boss: { label: 'زعماء العقوبات', items: [
+      'قدّم عرض مواهب لمدة دقيقة أمام الجميع.',
+      'دع المجموعة تختار لك شخصية وعش دورها لمدة 3 جولات.',
+      'قلّد ثلاثة لاعبين مشهورين في احتفالاتهم دون ذكر أسمائهم.',
+      'حاول جعل الجميع يصفقون لك دون أن تطلب منهم التصفيق.',
+      'ألقِ محاضرة تحفيزية عن فوائد الفشل.',
+      'مثّل أنك مقدم برنامج مواهب، واختر لاعباً ليكون ضيفك وأجرِ معه مقابلة كوميدية.',
+      'غنِّ نشيداً خاصاً بالحارة من تأليفك، مع حركات استعراضية.',
+      'نفّذ عرضاً نهائياً يجمع بين الرقص والغناء والتمثيل وتقليد الحيوانات لمدة 90 ثانية.',
+      'يعمل إعلان تسويقي لنفسه وكأنه أغلى منتج في العالم.','يقدم عرض مواهب مدته 3 دقائق والجمهور هو لجنة التحكيم.',
+      'اخترع رياضة جديدة واشرح قوانينها ثم نفّذ مباراة تجريبية مع أحد اللاعبين.',
+      'اشرب كوب ماء كامل دفعة واحدة!',
+      'سوي 10 تمارين ضغط أو قفز في مكانك!'
+    ] }
+  };
+  const penalties = Object.entries(punishmentCategories).flatMap(([key, category]) =>
+    category.items.map((text) => ({ category: key, text }))
+  );
 
   const $ = (selector) => document.querySelector(selector);
   const read = (key, fallback) => {
@@ -83,6 +190,46 @@
   let timerDuration = 20;
   let timerRemaining = 20;
   let timerInterval = null;
+  const wheelUsed = new Set();
+  const usedPenaltyIndexes = new Set();
+  let wheelSpinning = false;
+  let penaltyShown = false;
+  let wheelAngle = 0;
+
+  // Hash-based view routing keeps the app in one document while preserving deep links.
+  const aboutSection = document.getElementById('about');
+  const howSection = document.getElementById('how');
+  if (aboutSection && howSection) howSection.append(aboutSection);
+  const routeById = { top: 'home', squad: 'squad', games: 'games', custom: 'custom', how: 'how', about: 'how' };
+  const screens = Array.from(document.querySelectorAll('#app-main > section'));
+  const heroScreen = screens.find((section) => section.classList.contains('hero'));
+  if (heroScreen) heroScreen.dataset.routeScreen = 'home';
+  screens.filter((section) => section !== heroScreen).forEach((section) => {
+    section.dataset.routeScreen = routeById[section.id] || 'home';
+  });
+  function navigate(route, push) {
+    const view = ['home', 'squad', 'games', 'custom', 'how'].includes(route) ? route : 'home';
+    document.body.dataset.view = view;
+    screens.forEach((screen) => { screen.hidden = screen.dataset.routeScreen !== view; });
+    document.querySelectorAll('.desktop-nav a').forEach((link) => {
+      if (routeById[link.hash.slice(1)] === view) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    if (push && location.hash !== '#' + view) history.pushState({ view }, '', '#' + view);
+    const active = screens.find((screen) => !screen.hidden);
+    if (active) active.scrollTop = 0;
+  }
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const route = routeById[link.hash.slice(1)];
+    if (!route) return;
+    event.preventDefault();
+    navigate(route, true);
+  });
+  window.addEventListener('popstate', () => navigate(routeById[location.hash.slice(1)] || location.hash.slice(1), false));
+  window.addEventListener('hashchange', () => navigate(routeById[location.hash.slice(1)] || location.hash.slice(1), false));
+  navigate(routeById[location.hash.slice(1)] || location.hash.slice(1), false);
 
   const getPlayer = () => players.find((player) => player.id === activePlayerId) || null;
   const teamName = (team) => team === 'B' ? state.teamBName : state.teamAName;
@@ -192,6 +339,46 @@
     $('#hero-squad-summary').textContent = players.length
       ? players.length + ' لاعبين جاهزين للّعب'
       : 'اللعبة أحلى لما تكون الشلة كاملة!';
+    drawWheel();
+    $('#spin-wheel-btn').disabled = wheelSpinning || players.length < 2;
+  }
+
+  function drawWheel() {
+    const canvas = $('#player-wheel');
+    if (!canvas) return;
+    const box = canvas.getBoundingClientRect();
+    const size = Math.max(240, Math.floor(box.width || 300));
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const radius = size / 2 - 5;
+    const slice = players.length ? Math.PI * 2 / players.length : Math.PI * 2;
+    ctx.clearRect(0, 0, size, size);
+    players.forEach((player, index) => {
+      const start = wheelAngle + index * slice - Math.PI / 2;
+      const end = start + slice;
+      ctx.beginPath(); ctx.moveTo(size / 2, size / 2); ctx.arc(size / 2, size / 2, radius, start, end); ctx.closePath();
+      ctx.fillStyle = ['#6f49a2', '#a45e87', '#3e78a0', '#b27736', '#4b907a'][index % 5]; ctx.fill();
+      ctx.strokeStyle = '#f8f2ff88'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.save(); ctx.translate(size / 2, size / 2); ctx.rotate(start + slice / 2);
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+      ctx.font = `700 ${Math.max(11, Math.min(17, 210 / Math.max(1, players.length)))}px Tahoma, Arial`;
+      const maxWidth = Math.max(34, radius * .65);
+      let label = player.name;
+      while (ctx.measureText(label).width > maxWidth && label.length > 3) label = label.slice(0, -2) + '…';
+      ctx.fillText(label, radius - 14, 0, maxWidth); ctx.restore();
+    });
+    ctx.beginPath(); ctx.arc(size / 2, size / 2, 15, 0, Math.PI * 2); ctx.fillStyle = '#f8f2ff'; ctx.fill();
+  }
+
+  function openWheel() {
+    drawWheel();
+    const dialog = $('#wheel-dialog');
+    if (players.length < 2) $('#wheel-status').textContent = 'أضف لاعبين على الأقل عشان تلف العجلة.';
+    else $('#wheel-status').textContent = `${players.filter((player) => wheelUsed.has(player.id)).length} من ${players.length} طلع لهم الدور في هذي الدورة.`;
+    if (!dialog.open) dialog.showModal();
   }
 
   function renderBattle() {
@@ -212,6 +399,10 @@
   function renderCounts() {
     $('#confession-count-tag').textContent = getPool('confession').length + ' سؤال واعتراف';
     $('#challenge-count-tag').textContent = getPool('challenge').length + ' تحدي';
+    ['roast', 'friendship', 'love'].forEach((type) => {
+      const tag = document.getElementById(type + '-count-tag');
+      if (tag) tag.textContent = getPool(type).length + ' سؤال';
+    });
   }
 
   function renderCustom() {
@@ -252,6 +443,8 @@
     $('#dialog-title').textContent = currentQuestion;
     $('#copy-status').textContent = '';
     $('#penalty-box').hidden = true;
+    penaltyShown = false;
+    $('#penalty-turn-btn').disabled = false;
     resetTimer(timerDuration);
   }
 
@@ -259,7 +452,12 @@
     activeGame = type;
     previousIndex = -1;
     const challenge = type === 'challenge';
-    $('#dialog-eyebrow').textContent = challenge ? '⚡ تحدي الحارة' : '؟ كرسي الاعتراف';
+    const gameLabels = {
+      confession: 'كرسي الاعتراف', roast: 'أسئلة الملعب البضان',
+      friendship: 'أسئلة الشلة والأصدقاء', love: 'أسئلة الحب والعلاقات',
+      challenge: 'تحدي الحارة'
+    };
+    $('#dialog-eyebrow').textContent = challenge ? '⚡ تحدي الحارة' : '؟ ' + (gameLabels[type] || 'كرسي الاعتراف');
     $('#dialog-icon').textContent = challenge ? '⚡' : '؟';
     $('#dialog-subtitle').textContent = challenge
       ? 'نفّذ التحدي قبل ما يخلص الوقت!'
@@ -282,14 +480,25 @@
     }
     let candidates = players;
     const current = getPlayer();
+    if (excludeCurrent && current) wheelUsed.add(current.id);
     if (state.mode === 'teams' && current) {
       const opposite = players.filter((player) => player.team !== current.team);
       if (opposite.length) candidates = opposite;
     } else if (excludeCurrent && players.length > 1) {
       candidates = players.filter((player) => player.id !== activePlayerId);
     }
+    let unseen = candidates.filter((player) => !wheelUsed.has(player.id));
+    if (!unseen.length) {
+      unseen = players.filter((player) => !wheelUsed.has(player.id));
+      if (!unseen.length) {
+        wheelUsed.clear();
+        unseen = candidates;
+      }
+    }
+    if (unseen.length) candidates = unseen;
     const chosen = candidates[Math.floor(Math.random() * candidates.length)];
     activePlayerId = chosen.id;
+    wheelUsed.add(chosen.id);
     renderPlayers();
     updateTurn();
   }
@@ -334,6 +543,8 @@
     state.teamBScore = 0;
     state.completedCount = 0;
     state.logs = [];
+    usedPenaltyIndexes.clear();
+    wheelUsed.clear();
     roundNumber = 1;
     savePlayers();
     saveState();
@@ -514,6 +725,7 @@
       addLog('تم حذف ' + player.name + ' من الشلة');
     } else if (action === 'turn') {
       activePlayerId = player.id;
+      wheelUsed.add(player.id);
       renderPlayers();
       updateTurn();
     } else if (action === 'plus' || action === 'minus') {
@@ -534,6 +746,39 @@
     pickNextPlayer(false);
     playTone(620, 0.08);
   });
+  $('#open-wheel-btn').addEventListener('click', openWheel);
+  $('#close-wheel-btn').addEventListener('click', () => $('#wheel-dialog').close());
+  $('#wheel-dialog').addEventListener('click', (event) => { if (event.target === $('#wheel-dialog')) $('#wheel-dialog').close(); });
+  $('#spin-wheel-btn').addEventListener('click', () => {
+    if (wheelSpinning || players.length < 2) return;
+    const eligible = players.filter((player) => !wheelUsed.has(player.id));
+    if (!eligible.length) wheelUsed.clear();
+    const pool = players.filter((player) => !wheelUsed.has(player.id));
+    const winner = pool[Math.floor(Math.random() * pool.length)];
+    const winnerIndex = players.findIndex((player) => player.id === winner.id);
+    const slice = Math.PI * 2 / players.length;
+    const target = -(winnerIndex + .5) * slice;
+    const current = ((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const desired = ((target % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const turns = 5 + Math.random() * 3;
+    const delta = turns * Math.PI * 2 + ((desired - current + Math.PI * 2) % (Math.PI * 2));
+    wheelSpinning = true; $('#spin-wheel-btn').disabled = true;
+    const startAngle = wheelAngle; const startTime = performance.now(); const duration = 3600;
+    function animate(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      wheelAngle = startAngle + delta * eased; drawWheel();
+      if (progress < 1) { requestAnimationFrame(animate); return; }
+      wheelAngle = ((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      activePlayerId = winner.id; wheelUsed.add(winner.id); wheelSpinning = false;
+      renderPlayers(); updateTurn();
+      $('#wheel-status').textContent = `طلع الدور على ${winner.name}! (${players.filter((player) => wheelUsed.has(player.id)).length} من ${players.length})`;
+      $('#spin-wheel-btn').disabled = false;
+      addLog('🎡 اختارت العجلة ' + winner.name);
+    }
+    requestAnimationFrame(animate);
+  });
+  window.addEventListener('resize', drawWheel);
   $('#reset-scores-btn').addEventListener('click', () => {
     if (window.confirm('هل تريد تصفير جميع النقاط وبدء جولة جديدة؟')) {
       resetSession();
@@ -651,9 +896,16 @@
   });
 
   $('#penalty-turn-btn').addEventListener('click', () => {
+    if (penaltyShown) return;
     stopTimer();
-    const penalty = penalties[Math.floor(Math.random() * penalties.length)];
-    $('#penalty-text').textContent = penalty;
+    if (usedPenaltyIndexes.size >= penalties.length) usedPenaltyIndexes.clear();
+    const available = penalties.map((item, index) => ({ item, index })).filter(({ index }) => !usedPenaltyIndexes.has(index));
+    const selection = available[Math.floor(Math.random() * available.length)];
+    usedPenaltyIndexes.add(selection.index);
+    penaltyShown = true;
+    $('#penalty-turn-btn').disabled = true;
+    $('#penalty-text').textContent = selection.item.text;
+    $('#penalty-category').textContent = '· ' + punishmentCategories[selection.item.category].label;
     $('#penalty-box').hidden = false;
     const player = getPlayer();
     if (player) {
