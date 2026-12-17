@@ -459,3 +459,37 @@ dialog#wheel-dialog::backdrop { background: #07040cdd; backdrop-filter: blur(6px
 *::-webkit-scrollbar-corner {
   background: #120d1b;
 }
+
+
+/* Scroll fix: use one document-level scroller instead of nested route scrollers */
+html {
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+body {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+main#app-main {
+  flex: 1 0 auto;
+  min-height: 0;
+  height: auto;
+  overflow: visible;
+}
+main#app-main > section[data-route-screen] {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  overscroll-behavior: auto;
+  scrollbar-gutter: auto;
+}
+main#app-main > section[data-route-screen][hidden] {
+  display: none !important;
+}
