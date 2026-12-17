@@ -399,6 +399,10 @@
   function renderCounts() {
     $('#confession-count-tag').textContent = getPool('confession').length + ' سؤال واعتراف';
     $('#challenge-count-tag').textContent = getPool('challenge').length + ' تحدي';
+    ['roast', 'friendship', 'love'].forEach((type) => {
+      const tag = document.getElementById(type + '-count-tag');
+      if (tag) tag.textContent = getPool(type).length + ' سؤال';
+    });
   }
 
   function renderCustom() {
@@ -448,7 +452,12 @@
     activeGame = type;
     previousIndex = -1;
     const challenge = type === 'challenge';
-    $('#dialog-eyebrow').textContent = challenge ? '⚡ تحدي الحارة' : '؟ كرسي الاعتراف';
+    const gameLabels = {
+      confession: 'كرسي الاعتراف', roast: 'أسئلة الملعب البضان',
+      friendship: 'أسئلة الشلة والأصدقاء', love: 'أسئلة الحب والعلاقات',
+      challenge: 'تحدي الحارة'
+    };
+    $('#dialog-eyebrow').textContent = challenge ? '⚡ تحدي الحارة' : '؟ ' + (gameLabels[type] || 'كرسي الاعتراف');
     $('#dialog-icon').textContent = challenge ? '⚡' : '؟';
     $('#dialog-subtitle').textContent = challenge
       ? 'نفّذ التحدي قبل ما يخلص الوقت!'
