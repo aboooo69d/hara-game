@@ -5,7 +5,8 @@
     players: 'hara_players_v2',
     custom: 'hara_custom_questions_v2',
     sound: 'hara_sound_enabled_v2',
-    battle: 'hara_battle_state_v2'
+    battle: 'hara_battle_state_v2',
+    usedQuestions: 'hara_used_questions_v1'
   };
 
   const banks = {
@@ -19,7 +20,37 @@
       'مين أكثر واحد يضحك في الوقت الغلط؟',
       'إيش أغرب رسالة أرسلتها بالغلط ولمين؟',
       'لو انقطعت الكهرباء والإنترنت أسبوع، مين أول واحد في الشلة بتدور عليه؟',
-      'إيش أكثر أكلة تسوي نفسك تحبها مجاملةً؟'
+      'إيش أكثر أكلة تسوي نفسك تحبها مجاملةً؟' 
+      'إيش أكثر موقف تمنيت الأرض تنشق وتبلعك؟',
+      'متى آخر مرة قلت إنك مشغول وأنت بالحقيقة ما كنت تبغى تطلع؟',
+      'إيش الشيء اللي تسويه إذا كنت لحالك وما تحب أحد يشوفك؟',
+      'هل سبق مثّلت إنك فاهم موضوع وأنت ضايع تماماً؟',
+      'إيش أكثر عذر استخدمته عشان تهرب من مشوار؟',
+      'مين آخر شخص بحثت عن اسمه في مواقع التواصل بدافع الفضول؟',
+      'هل سبق أرسلت رسالة لشخص ثم حذفتها قبل ما يقرأها؟',
+      'إيش أكثر شيء طفولي ما زلت تحبه إلى اليوم؟',
+      'متى آخر مرة ضحكت في وقت المفروض تكون فيه جاد؟',
+      'إيش موقف بسيط ما زلت تتذكره وتستحي منه؟',
+      'هل سبق نسبت لنفسك إنجازاً ما كان لك؟',
+      'إيش أكثر عادة تحاول تخفيها عن أصحابك؟',
+      'لو انعرض سجل بحثك الآن، أي بحث بتتمنى يختفي؟',
+      'هل سبق وافقت على رأي المجموعة وأنت مقتنع بالعكس؟',
+      'إيش أكثر شيء اشتريته وندمت عليه مباشرة؟',
+      'متى آخر مرة غرت من نجاح شخص قريب منك؟',
+      'هل سبق تجاهلت اتصال شخص لأنك ما كنت مستعد تكلمه؟',
+      'إيش كلمة تقولها كثير وتتمنى تتخلص منها؟',
+      'ما أكثر وعد قطعته لنفسك وما التزمت به؟',
+      'هل سبق تظاهرت أنك ما شفت شخصاً حتى لا تسلّم عليه؟',
+      'إيش أكثر موقف ضحكت فيه على شيء ما كان المفروض تضحك عليه؟',
+      'لو تقدر تعتذر لشخص واحد الآن، من هو وعلى إيش؟',
+      'ما أكثر سر صغير تخاف أن يكتشفه أصحابك؟',
+      'هل سبق حكمت على شخص من أول لقاء ثم اكتشفت أنك غلطان؟',
+      'إيش أكثر شيء تتظاهر أنك تحبه مجاملةً للآخرين؟',
+      'متى آخر مرة قلت نصف الحقيقة عشان تتجنب مشكلة؟',
+      'ما أغرب شيء احتفظت به لسبب ما تعرفه؟',
+      'هل سبق فتحت محادثة قديمة فقط لتقرأها من جديد؟',
+      'إيش أكثر صفة فيك تتمنى أصحابك ما يلاحظوها؟',
+      'لو أصحابك اختاروا لك لقباً بناءً على تصرفاتك، إيش تتوقع يكون؟'
     ],
     challenge: [
       'قلّد واحد من الشلة لمدة 20 ثانية بدون ذكر اسمه.',
@@ -187,6 +218,7 @@
   let activeGame = 'confession';
   let currentQuestion = '';
   let previousIndex = -1;
+  const usedQuestions = read(KEYS.usedQuestions, {});
   let timerDuration = 20;
   let timerRemaining = 20;
   let timerInterval = null;
@@ -233,7 +265,16 @@
 
   const getPlayer = () => players.find((player) => player.id === activePlayerId) || null;
   const teamName = (team) => team === 'B' ? state.teamBName : state.teamAName;
-  const getPool = (type) => banks[type].concat(custom[type] || []);
+  const normalizeQuestion = (value) => String(value).trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+  const getPool = (type) => {
+    const seen = new Set();
+    return (banks[type] || []).concat(custom[type] || []).filter((question) => {
+      const key = normalizeQuestion(question);
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  };
   const savePlayers = () => write(KEYS.players, players);
   const saveState = () => write(KEYS.battle, state);
 
@@ -432,14 +473,23 @@
   function setQuestion(forcedQuestion) {
     const pool = getPool(activeGame);
     if (!pool.length) return;
+    const used = new Set(usedQuestions[activeGame] || []);
+    let available = pool.filter((question) => !used.has(normalizeQuestion(question)));
     if (forcedQuestion) {
       currentQuestion = forcedQuestion;
     } else {
-      let index = Math.floor(Math.random() * pool.length);
-      if (pool.length > 1 && index === previousIndex) index = (index + 1) % pool.length;
-      previousIndex = index;
-      currentQuestion = pool[index];
+      if (!available.length) {
+        used.clear();
+        available = pool.slice();
+      }
+      const choices = available.filter((question) => normalizeQuestion(question) !== normalizeQuestion(currentQuestion));
+      const source = choices.length ? choices : available;
+      currentQuestion = source[Math.floor(Math.random() * source.length)];
     }
+    used.add(normalizeQuestion(currentQuestion));
+    usedQuestions[activeGame] = Array.from(used);
+    write(KEYS.usedQuestions, usedQuestions);
+    previousIndex = pool.findIndex((question) => normalizeQuestion(question) === normalizeQuestion(currentQuestion));
     $('#dialog-title').textContent = currentQuestion;
     $('#copy-status').textContent = '';
     $('#penalty-box').hidden = true;
